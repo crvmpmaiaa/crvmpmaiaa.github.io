@@ -50,7 +50,7 @@ export function Footer({ standalone = false }: { standalone?: boolean }) {
         <div className="footer__copy">
           <Title className="footer__title">Let us take the weight off your shoulders.</Title>
           <div className="footer__reach">
-            <p className="footer__lede">Tell us what you are building. Book a call and we will talk it through, or message us if you would rather write.</p>
+            <p className="footer__lede">Tell us what you are building. You talk to the person who builds it, and you get a plan and a price before any work starts. Book a call, or message us if you would rather write.</p>
             <div className="footer__actions">
               <a className="cta" href={BOOKING} target="_blank" rel="noopener">Book a call</a>
               <a className="cta cta--quiet" href={WHATSAPP} target="_blank" rel="noopener">WhatsApp</a>
@@ -73,6 +73,7 @@ export function Footer({ standalone = false }: { standalone?: boolean }) {
           <a href="/#services">Services</a>
           <a href="/about">About us</a>
           <a href="/contact">Contact</a>
+          <a href="/credits">Credits</a>
         </nav>
         <span className="footer__place">Liverpool, UK</span>
       </div>

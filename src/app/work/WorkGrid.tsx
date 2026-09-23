@@ -29,7 +29,7 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
         const d = Math.abs(centre - vh / 2) / (vh / 2);       // 0 in the middle, 1 at the edges
         const entered = r.top < vh * 0.92;
         c.classList.toggle("is-in", entered);
-        const focus = reduced ? 1 : 1 - Math.min(1, Math.max(0, d - 0.35) / 0.65) * 0.4;
+        const focus = reduced ? 1 : 1 - Math.min(1, Math.max(0, d - 0.35) / 0.65) * 0.25;
         c.style.setProperty("--focus", focus.toFixed(3));
       }
     };

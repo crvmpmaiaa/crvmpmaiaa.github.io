@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ALL_PROJECTS } from "@/portal/work";
 import { STORIES } from "../stories";
 import { Footer } from "@/footer/Footer";
+import { WorkPin } from "../WorkPin";
 
 /** One page per project. Jack writes the story here; the live site is linked from here, not from the grid. */
 export function generateStaticParams() {
@@ -59,6 +60,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <span>Next</span>
         <a href={`/work/${next.slug}`}>{next.name}</a>
       </nav>
+      <WorkPin />
     </main>
     <Footer />
     </>
