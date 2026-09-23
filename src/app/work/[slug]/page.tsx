@@ -34,10 +34,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <main className="wp wp--article">
       <TopBar />
       <header className="wp__head wp__head--article">
-        <a className="wp__back" href="/work">Back to work</a>
-        <ul className="wp__tags" aria-label="Tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+        <a className="wp__back" href="/work">&larr; All work</a>
         <h1 className="wp__title">{p.name}</h1>
         <p className="wp__intro">{p.line}</p>
+        <ul className="wp__tags" aria-label="Tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
       </header>
       <figure className="wp__cover">
         <img src={p.site} alt={p.alt} width={1440} height={900} />
