@@ -60,8 +60,8 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
 
   return (
     <ul className="wp__grid" ref={root}>
-      {projects.map((p) => (
-        <li key={p.slug} className="wp__card">
+      {projects.map((p, i) => (
+        <li key={p.slug} className={`wp__card${i === 0 ? " wp__card--lead" : ""}`}>
           <a className="wp__link" href={`/work/${p.slug}`}>
             <figure className="wp__preview" style={{ "--img": `url(${p.site})` } as React.CSSProperties}>
               <img src={p.site} alt={p.alt} width={1440} height={900} />
@@ -71,12 +71,14 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
               <Distort src={p.site} />
               <span className="wp__view" aria-hidden="true">View</span>
             </figure>
-            <ul className="wp__tags" aria-label="Tags">
-              {p.tags.map((t) => <li key={t}>{t}</li>)}
-            </ul>
-            <h3 className="wp__name">{p.name}</h3>
-            <p className="wp__line">{p.line}</p>
-            <span className="wp__cta">Read about it</span>
+            <div className="wp__meta">
+              <ul className="wp__tags" aria-label="Tags">
+                {p.tags.map((t) => <li key={t}>{t}</li>)}
+              </ul>
+              <h3 className="wp__name">{p.name}</h3>
+              <p className="wp__line">{p.line}</p>
+              <span className="wp__cta">Read the story</span>
+            </div>
           </a>
         </li>
       ))}

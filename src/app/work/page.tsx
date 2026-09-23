@@ -2,6 +2,7 @@ import { TopBar } from "@/app/TopBar";
 import { shareCard } from "@/app/site";
 import { ALL_PROJECTS } from "@/portal/work";
 import { WorkGrid } from "./WorkGrid";
+import { Footer } from "@/footer/Footer";
 
 const description = "Sites, apps and systems built by Build Different: portfolios, product sites, iOS apps and sites for trades and local businesses.";
 export const metadata = {
@@ -11,9 +12,10 @@ export const metadata = {
   openGraph: shareCard("Work, Build Different", "/work/", description),
 };
 
-/** The work page: heading and a line, then every project as a large preview with tags, name, line and a link to its story. */
+/** The work page: heading and a line, then every project as a large preview with tags, name, line and a link to its story, then the footer. */
 export default function WorkPage() {
   return (
+    <>
     <main className="wp">
       <TopBar />
       <header className="wp__head">
@@ -22,9 +24,8 @@ export default function WorkPage() {
       </header>
       <h2 className="wp__sub">Selected projects</h2>
       <WorkGrid projects={ALL_PROJECTS} />
-      <footer className="wp__foot">
-        <a href="/contact" className="cta">Start a project</a>
-      </footer>
     </main>
+    <Footer />
+    </>
   );
 }

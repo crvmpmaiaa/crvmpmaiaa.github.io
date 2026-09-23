@@ -3,7 +3,7 @@ import { diag } from "@/hero/diag";
 import { useEffect, useState } from "react";
 import { qa } from "@/hero/qa";
 import { AtlasCanvas } from "./AtlasCanvas";
-import { WavesBackground } from "./WavesBackground";
+import { FooterSky } from "./FooterSky";
 import { FooterParallax } from "./Parallax";
 
 const MAIL = "jack@builddifferent.dev";
@@ -11,15 +11,15 @@ const BOOKING = "https://calendar.app.google/nEeqRH1jn8LBGVUQ9";
 // wa.me wants the number in international form with no plus, spaces or leading zero
 const WHATSAPP = `https://wa.me/447961748420?text=${encodeURIComponent("Hi, I'd like to talk about a project")}`;
 
-/** One viewport at the end: Atlas turning, and how to reach us. Also the whole of the contact page. */
+/** One viewport at the end: the hero's sky, Atlas turning, and how to reach us. Also the whole of the contact page. */
 export function Footer({ standalone = false }: { standalone?: boolean }) {
-  // ?plain leaves all the WebGL out of the footer; ?nowaves and ?noatlas each drop one piece.
-  // Phones get no Waves shader by default: its fragment loop stalls the iPhone GPU and the tab is killed.
-  const [flags, setFlags] = useState({ waves: true, atlas: true, still: false });
+  // ?plain and ?noatlas leave the WebGL Atlas out. Phones get the rendered still of him instead of the live model.
+  const [flags, setFlags] = useState({ atlas: false, still: false });
   useEffect(() => {
     diag("footer mounted");
     const phone = window.innerWidth < 820;
-    setFlags({ waves: !qa("plain") && !qa("nowaves") && (!phone || qa("waves")), atlas: !qa("plain") && !qa("noatlas") && (!phone || qa("rig")), still: false });
+    const live = !qa("plain") && !qa("noatlas") && (!phone || qa("rig"));
+    setFlags({ atlas: live, still: !live });
   }, []);
   // No form: a call booking, WhatsApp, the mail app, and the address with a copy button for everyone without one.
   const [copied, setCopied] = useState(false);
@@ -30,11 +30,12 @@ export function Footer({ standalone = false }: { standalone?: boolean }) {
   const Title = standalone ? "h1" : "h2";
   return (
     <footer className={`footer${standalone ? " footer--page" : ""}`} id="contact">
-      {flags.waves ? <WavesBackground /> : <div className="footer__waves footer__waves--still" aria-hidden="true" />}
+      <FooterSky />
+      <div className="footer__scrim" aria-hidden="true" />
       <FooterParallax />
       <div className="footer__inner">
         <div className="footer__copy">
-          <Title className="footer__title">Let us take the weight<br />off your shoulders.</Title>
+          <Title className="footer__title">Let us take the weight off your shoulders.</Title>
           <div className="footer__reach">
             <p className="footer__lede">Tell us what you are building. Book a call and we will talk it through, or message us if you would rather write.</p>
             <div className="footer__actions">
@@ -50,18 +51,17 @@ export function Footer({ standalone = false }: { standalone?: boolean }) {
           </div>
         </div>
         {flags.atlas && <AtlasCanvas />}
-        {flags.still && <div className="footer__atlas footer__atlas--still"><img src="/images/mobile/atlas.webp" alt="Atlas carrying the world, in marble and bronze" width={1134} height={1278} /></div>}
+        {flags.still && <div className="footer__atlas footer__atlas--still" aria-hidden="true"><img src="/images/mobile/atlas.webp" alt="" width={1134} height={1278} loading="lazy" /></div>}
       </div>
-      <nav className="footer__nav" aria-label="Site">
-        <a href="/work">Work</a>
-        <a href="/#services">Services</a>
-        <a href="/about">About us</a>
-        <a href="/contact">Contact</a>
-        <a href="/privacy">Privacy</a>
-      </nav>
-      <div className="footer__foot">
+      <div className="footer__base">
         <span className="footer__brand">Build Different</span>
-        <a className="footer__mail" href={`mailto:${MAIL}`}>{MAIL}</a>
+        <nav className="footer__nav" aria-label="Site">
+          <a href="/work">Work</a>
+          <a href="/#services">Services</a>
+          <a href="/about">About us</a>
+          <a href="/contact">Contact</a>
+        </nav>
+        <span className="footer__place">Liverpool, UK</span>
       </div>
     </footer>
   );

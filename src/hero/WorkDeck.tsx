@@ -5,42 +5,46 @@ import { onProgress, progress } from "./progress";
 import { Q, remap, ease } from "./beats";
 
 /**
- * Selected work as a stack. Each project rises from below and lands on top of the last; the ones underneath
- * shrink a step and tuck up behind it, so the pile stays in view. Position is a pure function of scroll.
+ * Selected work as exhibits in the sky beside the hand: no card, a phone floating in the air and a label set on
+ * the sky in the hero's ink. Each phone rises from below into place; as the next one comes up, the last drifts
+ * up and away and its label fades. Position is a pure function of scroll.
  */
 const N = PROJECTS.length;
-const STEP_SCALE = 0.05;
-const STEP_UP = 26;   // px each covered card tucks up
+const RISE = 0.9;     // of the viewport height, how far below an arriving phone starts
+const LIFT = 0.28;    // of the viewport height, how far a leaving phone drifts up
 
 export function WorkDeck() {
   const [visible, setVisible] = useState(false);
-  const cards = useRef<(HTMLElement | null)[]>([]);
+  const items = useRef<(HTMLElement | null)[]>([]);
 
   useEffect(() => {
     const apply = () => {
       const q = progress.q;
       setVisible(q > Q.work[0] - 0.02 && q < Q.work[1] + 0.05);
-      // N arrivals spread over the window, each followed by a hold. pos = how many cards have landed (continuous).
+      // N arrivals spread over the window, each followed by a hold. pos = how many phones have landed (continuous).
       const u = remap(q, Q.work[0], Q.work[1]);
       const seg = 1 / N;
       const i = Math.min(N - 1, Math.floor(u / seg));
       const f = (u - i * seg) / seg;
-      const arrive = ease.inOut(remap(f, 0, 0.55));   // the card comes up over the first part of its segment
-      const pos = i + arrive;                          // e.g. 2.4: cards 0 and 1 landed, card 2 arriving
+      const arrive = ease.inOut(remap(f, 0, 0.55));   // the phone comes up over the first part of its segment
+      const pos = i + arrive;                          // e.g. 2.4: phone 2 landed at 0, phone 3 arriving
       const vh = window.innerHeight;
-      cards.current.forEach((el, k) => {
+      items.current.forEach((el, k) => {
         if (!el) return;
-        const d = k - pos;
-        let y = 0, s = 1, vis = true;
-        if (d >= 1) { y = vh * 1.1; vis = false; }             // still below
-        else if (d > 0) { y = d * vh * 1.1; }                   // rising
-        else { const depth = Math.min(N, -d); s = 1 - depth * STEP_SCALE; y = -depth * STEP_UP; }  // landed, tucked
-        el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
-        el.style.visibility = vis ? "visible" : "hidden";
+        // d: 1 still below, 0 in place, -1 gone. The first is in place when the window opens; the last one stays.
+        const d = Math.max(k === N - 1 ? 0 : -1, Math.min(1, k - pos));
+        const phone = el.querySelector<HTMLElement>(".work__phone");
+        const text = el.querySelector<HTMLElement>(".work__text");
+        let y = 0, s = 1, o = 1, to = 1, ty = 0;
+        if (d > 0) { y = d * vh * RISE; to = Math.max(0, 1 - d * 2.5); ty = d * 24; }
+        else if (d < 0) { y = d * vh * LIFT; s = 1 + d * 0.08; o = Math.max(0, 1 + d * 1.6); to = Math.max(0, 1 + d * 3); ty = d * 16; }
+        const shown = d > -1 && d < 1;
+        el.style.visibility = shown ? "visible" : "hidden";
         el.style.zIndex = String(10 + k);
-        el.setAttribute("aria-hidden", d > 0.5 || d < -0.5 ? "true" : "false");
-        const img = el.querySelector<HTMLElement>(".work__phone img");
-        if (img) img.style.transform = `scale(${(1 + Math.max(0, Math.min(1, d)) * 0.25).toFixed(3)})`;
+        el.setAttribute("aria-hidden", Math.abs(d) < 0.5 ? "false" : "true");
+        el.inert = Math.abs(d) >= 0.5;
+        if (phone) { phone.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${s.toFixed(4)})`; phone.style.opacity = o.toFixed(3); }
+        if (text) { text.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`; text.style.opacity = to.toFixed(3); }
       });
     };
     apply();
@@ -51,17 +55,21 @@ export function WorkDeck() {
     <div className={`work${visible ? " is-visible" : ""}`} aria-label="Selected work">
       <h2 className="work__heading" aria-hidden="true">Selected work</h2>
       {PROJECTS.map((p, i) => (
-        <article key={p.name} className="work__card" ref={(el) => { cards.current[i] = el; }}>
+        <article key={p.slug} className="work__item" ref={(el) => { items.current[i] = el; }}>
           <div className="work__text">
-            <span className="work__index" aria-hidden="true">{String(i + 1).padStart(2, "0")}<span className="work__of"> / {String(N).padStart(2, "0")}</span></span>
-            <p className="work__kind">{p.kind}</p>
-            <h3 className="work__name">{p.name}</h3>
+            <p className="work__meta"><span className="work__index">{String(i + 1).padStart(2, "0")} / {String(N).padStart(2, "0")}</span>{p.kind}</p>
+            <h3 className="work__name"><a href={`/work/${p.slug}`}>{p.name}</a></h3>
             <p className="work__line">{p.line}</p>
-            {i === N - 1 && <a className="work__more" href={WORK_MORE.href}>{WORK_MORE.label}</a>}
+            <p className="work__links">
+              <a className="work__story" href={`/work/${p.slug}`}>Read the story</a>
+              {i === N - 1 && <a className="work__more" href={WORK_MORE.href}>{WORK_MORE.label}</a>}
+            </p>
           </div>
-          <figure className="work__phone">
-            <img src={p.image} alt={p.alt} loading="lazy" width={900} height={1950} />
-          </figure>
+          <a className="work__phone" href={`/work/${p.slug}`} tabIndex={-1} aria-hidden="true">
+            <span className="work__float">
+              <img src={p.image} alt="" loading="lazy" width={900} height={1950} />
+            </span>
+          </a>
         </article>
       ))}
     </div>

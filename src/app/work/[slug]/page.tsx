@@ -3,6 +3,7 @@ import { shareCard } from "@/app/site";
 import { notFound } from "next/navigation";
 import { ALL_PROJECTS } from "@/portal/work";
 import { STORIES } from "../stories";
+import { Footer } from "@/footer/Footer";
 
 /** One page per project. Jack writes the story here; the live site is linked from here, not from the grid. */
 export function generateStaticParams() {
@@ -29,6 +30,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const i = ALL_PROJECTS.indexOf(p);
   const next = ALL_PROJECTS[(i + 1) % ALL_PROJECTS.length];
   return (
+    <>
     <main className="wp wp--article">
       <TopBar />
       <header className="wp__head wp__head--article">
@@ -58,5 +60,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <a href={`/work/${next.slug}`}>{next.name}</a>
       </nav>
     </main>
+    <Footer />
+    </>
   );
 }

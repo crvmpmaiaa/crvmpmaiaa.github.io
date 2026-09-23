@@ -13,7 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/work/", 0.8),
     page("/about/", 0.6),
     page("/contact/", 0.6),
-    page("/privacy/", 0.3),
     ...ALL_PROJECTS.map((p) => page(`/work/${p.slug}/`, 0.5)),
   ];
 }
