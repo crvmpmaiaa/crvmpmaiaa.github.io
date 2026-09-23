@@ -50,12 +50,14 @@ export function ServiceTabs() {
   }, []);
 
   return (
-    <div className={`deck${visible ? " is-visible" : ""}`} aria-label="Services">
+    <section className={`deck${visible ? " is-visible" : ""}`} aria-label="Services">
+      <h2 className="sr-only">What we build</h2>
       {SERVICES.map((s, i) => (
         <section key={s.title} className="deck__card" ref={(el) => { cards.current[i] = el; }}>
           <div className="deck__text">
             <span className="deck__index" aria-hidden="true">{String(i + 1).padStart(2, "0")}<span className="deck__of"> / {String(SERVICES.length).padStart(2, "0")}</span></span>
-            <h3 className="deck__title"><span className="sr-only">{i + 1} of {SERVICES.length}. </span>{s.title}</h3>
+            <p className="sr-only">Service {i + 1} of {SERVICES.length}</p>
+            <h3 className="deck__title">{s.title}</h3>
             <p className="deck__lead">{s.lead}</p>
             {s.points.length > 0 && (
               <ul className="deck__points">
@@ -68,6 +70,6 @@ export function ServiceTabs() {
           </figure>
         </section>
       ))}
-    </div>
+    </section>
   );
 }

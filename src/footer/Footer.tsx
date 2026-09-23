@@ -1,10 +1,14 @@
 "use client";
 import { diag } from "@/hero/diag";
-import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 import { qa } from "@/hero/qa";
-import { AtlasCanvas } from "./AtlasCanvas";
 import { FooterSky } from "./FooterSky";
 import { FooterParallax } from "./Parallax";
+
+// Atlas brings three.js, a 424 KB model and the Draco decoder: only fetched once the footer is close to the screen
+const AtlasSpace = () => <div className="footer__atlas" aria-hidden="true" />;
+const AtlasCanvas = dynamic(() => import("./AtlasCanvas").then((m) => m.AtlasCanvas), { ssr: false, loading: AtlasSpace });
 
 const MAIL = "jack@builddifferent.dev";
 const BOOKING = "https://calendar.app.google/nEeqRH1jn8LBGVUQ9";
@@ -21,6 +25,15 @@ export function Footer({ standalone = false }: { standalone?: boolean }) {
     const live = !qa("plain") && !qa("noatlas") && (!phone || qa("rig"));
     setFlags({ atlas: live, still: !live });
   }, []);
+  const root = useRef<HTMLElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "1000px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   // No form: a call booking, WhatsApp, the mail app, and the address with a copy button for everyone without one.
   const [copied, setCopied] = useState(false);
   const copy = async () => {
@@ -29,7 +42,7 @@ export function Footer({ standalone = false }: { standalone?: boolean }) {
   // on the contact page this is the page heading
   const Title = standalone ? "h1" : "h2";
   return (
-    <footer className={`footer${standalone ? " footer--page" : ""}`} id="contact">
+    <footer className={`footer${standalone ? " footer--page" : ""}`} id="contact" ref={root}>
       <FooterSky />
       <div className="footer__scrim" aria-hidden="true" />
       <FooterParallax />
@@ -50,7 +63,7 @@ export function Footer({ standalone = false }: { standalone?: boolean }) {
             <p className="sr-only" role="status" aria-live="polite">{copied ? "Email address copied" : ""}</p>
           </div>
         </div>
-        {flags.atlas && <AtlasCanvas />}
+        {flags.atlas && (near ? <AtlasCanvas /> : <AtlasSpace />)}
         {flags.still && <div className="footer__atlas footer__atlas--still" aria-hidden="true"><img src="/images/mobile/atlas.webp" alt="" width={1134} height={1278} loading="lazy" /></div>}
       </div>
       <div className="footer__base">

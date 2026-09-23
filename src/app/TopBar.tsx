@@ -24,7 +24,7 @@ export function TopBar({ light = false }: { light?: boolean }) {
         <a href="/work">Work</a>
         <a href="/#services">Services</a>
       </nav>
-      <a className="bd" href="/" aria-label="Build Different, home">
+      <a className="bd" href="/" aria-label="BD, Build Different, home">
         <span className="bd__l">B</span><span className="bd__x" aria-hidden="true">UILD</span>
         <span className="bd__gap" aria-hidden="true" />
         <span className="bd__l">D</span><span className="bd__x" aria-hidden="true">IFFERENT</span>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, Cormorant_Garamond, Oswald, Geist } from "next/font/google";
 import "./globals.css";
-import { SHARE_IMAGE, shareCard, SITE_DESCRIPTION, SITE_EMAIL, SITE_NAME, SITE_TITLE, SITE_URL } from "./site";
+import { SHARE_IMAGE, shareCard, SITE_DESCRIPTION, SITE_EMAIL, SITE_NAME, SITE_PHONE, SITE_TITLE, SITE_URL } from "./site";
 
 const display = Cormorant_Garamond({
   variable: "--font-display-src",
@@ -53,6 +53,7 @@ const structured = {
       name: SITE_NAME,
       url: SITE_URL,
       email: SITE_EMAIL,
+      telephone: SITE_PHONE,
       founder: { "@type": "Person", name: "Jack Crump" },
       description: SITE_DESCRIPTION,
       logo: `${SITE_URL}/icon-512.png`,
@@ -60,7 +61,7 @@ const structured = {
       address: { "@type": "PostalAddress", addressLocality: "Liverpool", addressRegion: "Merseyside", addressCountry: "GB" },
       areaServed: [{ "@type": "City", name: "Liverpool" }, { "@type": "Country", name: "United Kingdom" }],
       knowsAbout: ["Web design", "Web development", "3D web experiences", "iOS and Android apps", "Lead generation", "AI consulting"],
-      contactPoint: { "@type": "ContactPoint", contactType: "sales", email: SITE_EMAIL, url: `${SITE_URL}/contact/` },
+      contactPoint: { "@type": "ContactPoint", contactType: "sales", email: SITE_EMAIL, telephone: SITE_PHONE, areaServed: "GB", availableLanguage: "en", url: `${SITE_URL}/contact/` },
     },
   ],
 };
@@ -69,7 +70,7 @@ export const viewport = { themeColor: "#14202e" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${wordmark.variable} ${copyFace.variable} h-full antialiased`}>
+    <html lang="en-GB" className={`${display.variable} ${body.variable} ${wordmark.variable} ${copyFace.variable} h-full antialiased`}>
       <head>
         {/* phones: the two big stills in before the intro flies */}
         <link rel="preload" as="image" href="/images/mobile/statue-full.webp" media="(max-width: 820px)" />

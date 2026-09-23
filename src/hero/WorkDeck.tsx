@@ -52,8 +52,8 @@ export function WorkDeck() {
   }, []);
 
   return (
-    <div className={`work${visible ? " is-visible" : ""}`} aria-label="Selected work">
-      <h2 className="work__heading" aria-hidden="true">Selected work</h2>
+    <section className={`work${visible ? " is-visible" : ""}`} aria-labelledby="work-heading">
+      <h2 className="work__heading" id="work-heading">Selected work</h2>
       {PROJECTS.map((p, i) => (
         <article key={p.slug} className="work__item" ref={(el) => { items.current[i] = el; }}>
           <div className="work__text">
@@ -72,6 +72,6 @@ export function WorkDeck() {
           </a>
         </article>
       ))}
-    </div>
+    </section>
   );
 }
