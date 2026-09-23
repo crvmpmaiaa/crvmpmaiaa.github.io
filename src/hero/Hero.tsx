@@ -17,6 +17,7 @@ import { Intro } from "./Intro";
 import { introState } from "./introState";
 import { ServiceTabs } from "./ServiceTabs";
 import { WorkDeck } from "./WorkDeck";
+import { StaticSections } from "./StaticSections";
 
 type Mode = "pending" | "scroll" | "reduced" | "static" | "phone";
 
@@ -35,8 +36,10 @@ function detectMode(): Mode {
   if (!webgl2 || lowMemory) return "static";
   if (new URLSearchParams(window.location.search).has("static")) return "static";  // QA switch
   // phones get the still version: the scroll rig runs, but its GPU memory has been killing Safari tabs
-  if (window.innerWidth < 820 && !new URLSearchParams(window.location.search).has("rig")) return "phone";
-  if (reduced) return "reduced";
+  const phone = window.innerWidth < 820 && !new URLSearchParams(window.location.search).has("rig");
+  // reduced motion means no scroll film at all; on a phone that is the plain page, not the frozen WebGL scene
+  if (reduced) return phone ? "static" : "reduced";
+  if (phone) return "phone";
   return "scroll";
 }
 
@@ -115,7 +118,8 @@ export function Hero() {
         ) : (
           <>
             <SkyVideo frozen={frozen} />
-            <Copy isStatic={false} layer="behind" />
+            {/* the wordmark behind the statue belongs to the scroll film; frozen, it would sit clipped at the top */}
+            {!frozen && <Copy isStatic={false} layer="behind" />}
             {mode === "phone" ? <StillScene /> : <Scene frozen={frozen} />}
             {mode === "phone" && <PhoneNotice />}
             <Intro stage={stage} />
@@ -126,6 +130,7 @@ export function Hero() {
         {!isStatic && <WorkDeck />}
       </div>
       {isStatic && <Copy isStatic />}
+      {isStatic && <StaticSections />}
     </section>
   );
 }

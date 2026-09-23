@@ -30,11 +30,13 @@ export function Intro({ stage }: { stage: React.RefObject<HTMLDivElement | null>
     };
     // whatever happens, the page is never locked for more than a few seconds
     const safety = window.setTimeout(release, 6000);
+    // hidden, never removed: React owns this node, and the Scene (loaded later) is inserted in front of it
+    const hide = () => { if (overlay.current) overlay.current.style.display = "none"; };
     const finish = () => {
       if (done) return;
       done = true;
       st.classList.add("is-entering", "is-revealed");
-      overlay.current?.remove();
+      hide();
       release();
     };
     if (reduced) { finish(); return; }
@@ -63,7 +65,7 @@ export function Intro({ stage }: { stage: React.RefObject<HTMLDivElement | null>
       Promise.all(anims.map((a) => a.finished)).then(() => {
         done = true;
         st.classList.add("is-revealed");
-        overlay.current?.remove();
+        hide();
         // the wordmark has landed: the scroll hint shows and the page is free straight away
         release();
       }).catch(finish);
