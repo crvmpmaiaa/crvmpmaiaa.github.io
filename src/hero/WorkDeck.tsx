@@ -29,6 +29,8 @@ export function WorkDeck() {
       const arrive = ease.inOut(remap(f, 0, 0.55));   // the phone comes up over the first part of its segment
       const pos = i + arrive;                          // e.g. 2.4: phone 2 landed at 0, phone 3 arriving
       const vh = window.innerHeight;
+      // on phones the label sits under the handset, so it waits until its phone has all but landed
+      const inFade = window.innerWidth < 820 ? 8 : 1.667;
       items.current.forEach((el, k) => {
         if (!el) return;
         // d: 1 still below, 0 in place, -1 gone. The first is in place when the window opens; the last one stays.
@@ -36,8 +38,8 @@ export function WorkDeck() {
         const phone = el.querySelector<HTMLElement>(".work__phone");
         const text = el.querySelector<HTMLElement>(".work__text");
         let y = 0, s = 1, o = 1, to = 1, ty = 0;
-        if (d > 0) { y = d * vh * RISE; to = Math.max(0, 1 - d * 2.5); ty = d * 24; }
-        else if (d < 0) { y = d * vh * LIFT; s = 1 + d * 0.08; o = Math.max(0, 1 + d * 1.6); to = Math.max(0, 1 + d * 3); ty = d * 16; }
+        if (d > 0) { y = d * vh * RISE; to = Math.max(0, 1 - d * inFade); ty = d * 24; }
+        else if (d < 0) { y = d * vh * LIFT; s = 1 + d * 0.08; o = Math.max(0, 1 + d * 1.6); to = Math.max(0, 1 + d * 2.5); ty = d * 16; }  // the two labels hand over at 0.4, never an empty column
         const shown = d > -1 && d < 1;
         el.style.visibility = shown ? "visible" : "hidden";
         el.style.zIndex = String(10 + k);
