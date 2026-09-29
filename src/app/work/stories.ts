@@ -1,5 +1,7 @@
 /** The story behind each project, in the studio voice. Short sentences. No prices, no client staff names. */
-export type Story = { sections: { h: string; ps: string[] }[] };
+/** screens: phone captures shown under a section, each with a short caption naming the screen */
+export type Screen = { src: string; alt: string; caption: string };
+export type Story = { sections: { h: string; ps: string[]; screens?: Screen[] }[] };
 
 export const STORIES: Record<string, Story> = {
   ucl: {
@@ -12,6 +14,8 @@ export const STORIES: Record<string, Story> = {
         "An iOS app for the crew and a back office for the people running the business, both talking to one system.",
         "Sign in that is actually secure. A crew calendar so everyone knows where they are on Monday. Vehicle inspections with photo evidence, submitted from the cab and stored properly. A live fleet map with every van, moving, parked or gone quiet, plus the journey history for each one. Timesheets and earnings that build themselves from the day, so the driver sees what they have made and the office sees the same number. A newsfeed for site updates and photos. And a back office with the whole picture: staff, vehicles, journeys, schedules, all exportable in one click when the accountant asks.",
         "Rosters upload from the spreadsheet they already keep, so nobody had to change how they plan the week.",
+      ], screens: [
+        { src: "/images/work/ucl.webp", alt: "UCL app: the manager dashboard, with tiles for fleet, virtual yard, staff, projects, reports, compliance and health and safety", caption: "The manager dashboard" },
       ]},
       { h: "The hard bits", ps: [
         "Tracking a van for a ten hour shift without flattening the phone is a real engineering problem. We built adaptive tracking that backs off when the vehicle is parked and wakes up when it moves, and it keeps going if the app is force quit.",

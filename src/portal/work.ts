@@ -1,4 +1,4 @@
-/** Everything we have built, from maiaa.ai/portfolio: client builds first, trades high up, our own photo site last. The first five are on show on the front page. */
+/** Everything we have built, from maiaa.ai/portfolio: client builds first, trades high up, our own photo site last. FRONT picks the five on show on the front page. */
 export type Project = {
   slug: string;
   name: string;
@@ -9,6 +9,8 @@ export type Project = {
   site: string;          // desktop capture, work page
   alt: string;
   url: string;
+  /** a shorter label for the front page index, where a long name would be cut off */
+  short?: string;
 };
 
 export const ALL_PROJECTS: Project[] = [
@@ -22,9 +24,10 @@ export const ALL_PROJECTS: Project[] = [
   { slug: "we-speak-to-robots", name: "We Speak to Robots", kind: "Website", tags: ["ai", "consultancy", "saas"], line: "An AI consultancy and auditing business, with tailored solutions to help businesses bring in emerging technology and get it working.", image: "", site: "/images/work/sites/we-speak-to-robots.webp", alt: "We Speak to Robots site", url: "https://wespeaktorobots.ai/" },
   { slug: "blue-shed", name: "The Blue Shed Group", kind: "Website", tags: ["coaching", "personal development", "global"], line: "A global coaching platform helping ambitious professionals build self leadership, communication and purpose driven careers.", image: "", site: "/images/work/sites/blue-shed.webp", alt: "The Blue Shed Group site", url: "https://blueshedgroup.com/" },
   { slug: "waterloo-abc", name: "Waterloo ABC", kind: "Website", tags: ["sport", "boxing club", "community"], line: "A grassroots boxing gym in Liverpool: affordable training for all ages, ladies fitness, children's classes and competition training.", image: "", site: "/images/work/sites/waterloo-abc.webp", alt: "Waterloo ABC site", url: "https://waterlooabc.co.uk/" },
-  { slug: "jack-crump", name: "Jack Crump Photography", kind: "Portfolio site", tags: ["photography", "portfolio", "gallery"], line: "A photography portfolio with a clean, image first design and nothing in the way of the pictures.", image: "/images/work/jack-crump.webp", site: "/images/work/sites/jack-crump.webp", alt: "Jack Crump photography site", url: "https://jackcrump.com/" },
+  { slug: "jack-crump", name: "Jack Crump Photography", kind: "Portfolio site", tags: ["photography", "portfolio", "gallery"], line: "A photography portfolio with a clean, image first design and nothing in the way of the pictures.", image: "/images/work/jack-crump.webp", site: "/images/work/sites/jack-crump.webp", alt: "Jack Crump photography site", url: "https://jackcrump.com/", short: "Jack Crump" },
 ];
 
-/** the five on show inside the front page, all with a phone hero */
-export const PROJECTS = ALL_PROJECTS.slice(0, 5);
+/** the five on show inside the front page, in this order, all with a phone hero */
+const FRONT = ["pensionable", "ucl", "spencer-lynch", "cm-taylor", "jack-crump"];
+export const PROJECTS = FRONT.map((slug) => ALL_PROJECTS.find((p) => p.slug === slug)!);
 export const WORK_MORE = { label: "See all work", href: "/work" };

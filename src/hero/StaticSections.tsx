@@ -28,11 +28,16 @@ export function StaticSections() {
         <ul className="still-sec__work">
           {PROJECTS.map((p) => (
             <li key={p.slug} className="still-work">
-              <a href={`/work/${p.slug}`}>
-                <span className="still-work__phone"><img src={p.image} alt="" width={900} height={1950} loading="lazy" /></span>
-                <span className="still-work__kind">{p.kind}</span>
-                <h3>{p.name}</h3>
-                <span className="still-work__story">Read the story</span>
+              <div className="still-work__text">
+                <h3><a href={`/work/${p.slug}`}>{p.name}</a></h3>
+                <p className="still-work__meta"><span className="still-work__kind">{p.kind}</span>{p.tags.join(", ")}</p>
+                <p className="still-work__line">{p.line}</p>
+                <a className="still-work__story" href={`/work/${p.slug}`}>Read the story<span className="sr-only">: {p.name}</span></a>
+              </div>
+              {/* the same two prints the film hangs in the sky: the site, and the taller phone view on its baseline */}
+              <a className="still-work__prints" href={`/work/${p.slug}`} tabIndex={-1} aria-hidden="true">
+                <span className="still-work__print still-work__print--site"><img src={p.site} alt="" width={1440} height={900} loading="lazy" /></span>
+                <span className="still-work__print still-work__print--phone"><img src={p.image} alt="" width={900} height={1950} loading="lazy" /></span>
               </a>
             </li>
           ))}

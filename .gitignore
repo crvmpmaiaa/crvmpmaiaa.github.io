@@ -54,3 +54,6 @@ assets/*.log
 .agents/
 .claude/
 skills-lock.json
+
+# local design review captures
+.impeccable/

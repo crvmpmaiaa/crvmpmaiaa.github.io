@@ -17,6 +17,7 @@ import { Intro } from "./Intro";
 import { introState } from "./introState";
 import { ServiceTabs } from "./ServiceTabs";
 import { WorkDeck } from "./WorkDeck";
+import { WorkNames } from "./WorkNames";
 import { StaticSections } from "./StaticSections";
 
 type Mode = "pending" | "scroll" | "reduced" | "static" | "phone";
@@ -120,6 +121,8 @@ export function Hero() {
             <SkyVideo frozen={frozen} />
             {/* the wordmark behind the statue belongs to the scroll film; frozen, it would sit clipped at the top */}
             {!frozen && <Copy isStatic={false} layer="behind" />}
+            {/* the project names stand behind the hand the same way */}
+            {!frozen && <WorkNames />}
             {mode === "phone" ? <StillScene /> : <Scene frozen={frozen} />}
             {mode === "phone" && <PhoneNotice />}
             <Intro stage={stage} />
