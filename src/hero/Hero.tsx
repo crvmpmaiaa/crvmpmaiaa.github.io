@@ -38,9 +38,10 @@ function detectMode(): Mode {
   if (new URLSearchParams(window.location.search).has("static")) return "static";  // QA switch
   // phones get the still version: the scroll rig runs, but its GPU memory has been killing Safari tabs
   const phone = window.innerWidth < 820 && !new URLSearchParams(window.location.search).has("rig");
-  // reduced motion means no scroll film at all; on a phone that is the plain page, not the frozen WebGL scene
-  if (reduced) return phone ? "static" : "reduced";
+  // every phone gets the scroll film, reduced motion or not (Jack, 30 Sep): the film is the pitch and it only moves
+  // when you scroll; under reduced motion the intro's flourishes still stand down. Desktop honours the setting.
   if (phone) return "phone";
+  if (reduced) return "reduced";
   return "scroll";
 }
 
