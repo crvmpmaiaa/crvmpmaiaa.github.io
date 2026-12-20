@@ -1,0 +1,1122 @@
+.atelier {
+  --paper: #f3eedf;
+  --night: #211b16;
+  color: var(--paper);
+  background: var(--night);
+  font-family: var(--font-body);
+  letter-spacing: -0.025em;
+}
+.atelier ::selection {
+  color: #392511;
+  background: #f7db99;
+}
+.atelier :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}
+.atelier h2 {
+  font-size: clamp(3.5rem, 6.5vw, 7.25rem);
+  line-height: 0.92;
+  letter-spacing: -0.065em;
+  font-weight: 500;
+}
+.atelier i {
+  font-family: var(--font-display);
+  font-size: 1.13em;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
+.tour {
+  --label: 1;
+  --work: 0;
+}
+.prologue {
+  height: calc(100svh + var(--travel));
+  position: relative;
+}
+.artStage,
+.galleryStage {
+  height: 100svh;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.storyStop {
+  position: absolute;
+  top: calc(var(--travel) * var(--at));
+}
+.storyStop span {
+  display: block;
+}
+.cover,
+.paint,
+.storyScene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cover {
+  background: #4a4338;
+}
+.paint {
+  background: center/cover no-repeat url(/atelier/touch.webp);
+}
+.cover:after,
+.galleryStage:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      #140e097d,
+      transparent 19%,
+      transparent 69%,
+      #100a069e
+    ),
+    radial-gradient(ellipse 24% 54%, #14141570, transparent);
+  pointer-events: none;
+}
+.firstNav,
+.folio,
+.descend {
+  position: absolute;
+  z-index: 1;
+  opacity: var(--label);
+}
+.firstNav {
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  padding: 1.4rem 2.4vw;
+  font-size: 15px;
+  font-weight: 500;
+  text-shadow: 0 1px 5px #241207;
+}
+.monogram {
+  display: grid;
+  align-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  color: #fffaf0;
+  transition: color 0.2s;
+}
+.monogram svg {
+  height: 40px;
+  width: auto;
+  filter: drop-shadow(0 1px 3px #2412078c);
+}
+.monogram:is(:hover, :focus-visible) {
+  color: #ffda94;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--paper);
+  color: var(--night);
+  padding: 0.75em 1.36em;
+  border-radius: 4rem;
+  font-weight: 500;
+  text-shadow: none;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.pill:hover {
+  background: #ffda94;
+  color: #1c1308;
+}
+.firstNav .pill {
+  margin-left: auto;
+}
+.folio {
+  width: clamp(285px, 24vw, 455px);
+  height: 72%;
+  left: 50%;
+  top: 13%;
+  transform: translateX(-50%);
+  border: 1px solid #fff5db99;
+  padding: min(2vw, 3.2svh);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-shadow: 0 2px 12px #14100bb0;
+  color: #fffaf0;
+}
+.folio h1 {
+  font-size: clamp(55px, min(5.3vw, 8svh), 102px);
+  line-height: 0.83;
+  font-weight: 550;
+  letter-spacing: -0.07em;
+}
+.folio h1 i {
+  font-size: 1.07em;
+}
+.folio p {
+  font: 500 clamp(21px, min(2vw, 3.3svh), 36px) / 0.97 var(--font-display);
+  letter-spacing: -0.035em;
+  margin-bottom: 3.4svh;
+}
+.folio nav a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: clamp(18px, min(1.75vw, 3.2svh), 32px);
+  line-height: 1.16;
+  letter-spacing: -0.047em;
+  font-weight: 500;
+  transition:
+    transform 0.24s,
+    color 0.24s;
+}
+.folio nav span {
+  font: 500 0.67em/1 var(--font-display);
+  letter-spacing: 0.01em;
+}
+.folio nav a:hover {
+  transform: translateX(0.22em);
+  color: #ffdfa2;
+}
+.descend {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 3.2%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+  text-shadow: 0 1px 5px #14100b;
+}
+.descend span {
+  font-size: 21px;
+}
+.storyScene {
+  --show: 0;
+  --move: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 6%;
+  pointer-events: none;
+}
+.storyScene:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--show);
+  background: linear-gradient(90deg, #100803c9, transparent 54%),
+    linear-gradient(transparent 76%, #100803cb);
+}
+.scene-workshop {
+  background: #211609 url(/atelier/bench.webp) center/cover;
+  opacity: var(--work);
+}
+.scene-blueprint {
+  opacity: var(--paperScene, 0);
+  background: #f2dabc url(/atelier/study.webp) center/cover;
+  color: var(--night);
+  padding-left: 4%;
+}
+
+.artStage.still .scene-blueprint {
+  background-image: url(/atelier/maquette-desktop.webp);
+  background-size: 100% 100%;
+}
+.scene-blueprint:before {
+  background: linear-gradient(0deg, #f2dabcbb, transparent 21%);
+}
+.scene-code {
+  opacity: var(--codeScene, 0);
+  background: #160f0d url(/atelier/waterfront.webp) center/cover;
+}
+.scene-code:before {
+  background: linear-gradient(
+      90deg,
+      #100504ba 5%,
+      #1005048f 30%,
+      transparent 48%
+    ),
+    linear-gradient(transparent 72%, #100504ce);
+}
+.storyScene > div {
+  position: relative;
+  opacity: var(--show);
+  transform: translateY(calc(6svh * var(--move)));
+}
+.storyScene h2 {
+  font-size: min(6.15vw, 11.6svh);
+  font-weight: 530;
+  transform: translateX(calc(3vw * var(--move)));
+  line-height: 0.96;
+}
+.storyScene h2 i {
+  display: inline-block;
+  font-size: 1.14em;
+  letter-spacing: -0.054em;
+  transform: translateX(calc(3vw * var(--move)));
+}
+.scene-workshop h2 {
+  font-size: min(5.55vw, 10.8svh);
+  text-shadow: 0 2px 24px #130b06a6;
+}
+.scene-workshop:before {
+  background: linear-gradient(90deg, #130b06d6, #130b066b 33%, transparent 53%),
+    linear-gradient(transparent 72%, #100803cb);
+}
+.scene-code h2 {
+  font-size: min(8.3vw, 14svh);
+}
+.scene-code p {
+  font-size: clamp(1rem, 1.45vw, 1.7rem);
+  line-height: 1.28;
+  max-width: min(22vw, 18em);
+  text-wrap: pretty;
+  margin-top: 1.35em;
+  text-shadow: 0 1px 6px #130b06;
+}
+.turnModel,
+.modelGrip {
+  display: none;
+}
+.lit .turnModel {
+  display: flex;
+  align-items: center;
+  margin-top: clamp(1rem, 3svh, 2rem);
+  min-height: 44px;
+  gap: 0.65em;
+  pointer-events: auto;
+  cursor: pointer;
+  font-size: clamp(0.95rem, 1.16vw, 1.24rem);
+  font-weight: 500;
+  letter-spacing: -0.024em;
+}
+.turnModel svg {
+  width: 2em;
+}
+.turnModel:hover {
+  color: #884122;
+}
+.lit .modelGrip {
+  display: block;
+  pointer-events: auto;
+  position: absolute;
+  left: 46.8%;
+  bottom: 34%;
+  width: min(29vw, 49svh);
+  height: min(28vw, 51svh);
+  translate: -50% 0;
+  cursor: grab;
+  touch-action: pan-y;
+  border-radius: 45% 45% 10% 10%;
+  -webkit-tap-highlight-color: transparent;
+}
+.modelGrip:active {
+  cursor: grabbing;
+}
+.storyScene a {
+  pointer-events: auto;
+  font-size: clamp(15px, 1.2vw, 22px);
+  margin-top: 2rem;
+}
+.storyIndex {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 3.75%;
+  z-index: 2;
+  opacity: var(--visible, 0);
+  display: flex;
+  align-items: center;
+  gap: clamp(1.45rem, 2.2vw, 2.6rem);
+  font-size: clamp(14px, 1.08vw, 18px);
+  font-weight: 500;
+}
+.storyIndex[data-ink="true"] {
+  color: var(--night);
+}
+.storyIndex a {
+  position: relative;
+  padding: 0.8em 0;
+}
+.storyIndex a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.storyIndex a:last-child {
+  margin-left: auto;
+}
+.storyIndex a[aria-current]:before {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  top: calc(50% - 2.5px);
+  left: -0.8em;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.storyIndex:before,
+.storyIndex:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  opacity: 0.38;
+  background: currentColor;
+}
+.storyIndex:after {
+  opacity: 1;
+  transform-origin: left;
+  transform: scaleX(var(--draw, 0));
+}
+.storyScene a,
+.serviceList details a,
+.newContact div a,
+.galleryTop a {
+  padding-bottom: 3px;
+  border-bottom: 1px solid;
+  display: inline-block;
+}
+.servicesPaper {
+  background: var(--paper);
+  color: var(--night);
+  padding: clamp(5rem, 8vw, 10rem) 8vw;
+  display: grid;
+  grid-template-columns: 41% 48%;
+  align-items: center;
+  justify-content: space-between;
+}
+.workshopArch {
+  margin: 8% 0 0;
+  min-width: 0;
+}
+.archWindow {
+  position: relative;
+  color: #926936;
+  padding: 1.25%;
+  border-radius: 50% 50% 0 0 / 43% 43% 0 0;
+  border: 1px solid;
+}
+.archWindow > svg {
+  position: absolute;
+  width: 112%;
+  left: -6%;
+  top: -5.2%;
+  overflow: visible;
+}
+.archPainting {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 6/7;
+  touch-action: pan-y;
+  cursor: grab;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.archPainting::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #051226 url(/atelier/hand.webp) center/cover;
+}
+.pixels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.instrument {
+  position: absolute;
+  top: 3%;
+  left: 14%;
+  width: 72%;
+  aspect-ratio: 1;
+}
+.archPainting:active {
+  cursor: grabbing;
+}
+.instrument canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.archPainting::after {
+  content: "";
+  position: absolute;
+  inset: 10% 12% 42%;
+  background: radial-gradient(ellipse, #ffc96624, transparent 69%);
+  pointer-events: none;
+}
+.workshopArch figcaption {
+  color: var(--night);
+  font: italic 500 clamp(1.35rem, 2vw, 2.5rem) / 1 var(--font-display);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.45em;
+}
+.workshopArch button {
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.workshopArch button:hover {
+  color: #804324;
+}
+.serviceList [data-chosen="true"] summary,
+.serviceList a.oldSite[data-chosen="true"] {
+  color: #804324;
+}
+.serviceList {
+  font-size: clamp(21px, 2vw, 36px);
+  line-height: 1.22;
+}
+.serviceList h2 {
+  font-size: clamp(3rem, 5.55vw, 6rem);
+  margin-bottom: 0.62em;
+  text-wrap: balance;
+}
+.serviceList details,
+.oldSite {
+  border-bottom: 1px solid #382d2460;
+}
+.oldSite {
+  border-top: 1px solid #382d2460;
+}
+.serviceList summary,
+.oldSite {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.68em 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.serviceList summary::-webkit-details-marker {
+  display: none;
+}
+.serviceList summary:after {
+  content: "+";
+  font-weight: 300;
+  text-align: center;
+  width: 1em;
+}
+.serviceList details[open] summary:after {
+  content: "−";
+}
+.serviceList summary:hover,
+.serviceList details[open] summary,
+.serviceList a:hover {
+  color: #804324;
+}
+.serviceList details p,
+.serviceList details a {
+  font-size: clamp(1rem, 1.14vw, 1.24rem);
+  letter-spacing: -0.015em;
+  max-width: 45ch;
+  margin-bottom: 1.1rem;
+  line-height: 1.5;
+}
+.gallery {
+  height: calc(100svh + 74svh * var(--exhibits));
+  position: relative;
+  background: #201611;
+}
+.gallery.flat {
+  height: 100svh;
+}
+.galleryStage:after {
+  background: linear-gradient(
+    #110b08d9,
+    transparent 29%,
+    transparent 62%,
+    #110b08ed
+  );
+  z-index: 1;
+}
+.galleryTop,
+.plaque {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  left: 4vw;
+  right: 4vw;
+  z-index: 2;
+}
+.galleryTop {
+  top: 5%;
+}
+.galleryTop h2 {
+  font-size: clamp(36px, 4vw, 78px);
+}
+.exhibit {
+  position: absolute;
+  inset: 29% 20%;
+  z-index: 2;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.plaque {
+  bottom: 5%;
+  text-align: center;
+  max-width: 590px;
+  margin: auto;
+}
+.plaque a {
+  font-size: clamp(1.55rem, 3vw, 3.2rem);
+  letter-spacing: -0.05em;
+}
+.plaque small {
+  display: block;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.plaque button {
+  cursor: pointer;
+  width: 50px;
+  height: 50px;
+  border: 1px solid;
+  border-radius: 100%;
+  font-size: 1.6rem;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.plaque button:hover {
+  background: var(--paper);
+  color: var(--night);
+}
+.newContact {
+  text-align: center;
+  padding: 10vw 5vw 2vw;
+  background: #243029;
+}
+.newContact h2 {
+  font-size: clamp(2rem, 7.45vw, 9rem);
+  text-wrap: balance;
+}
+.newContact .pill {
+  margin: 2.2rem auto;
+  font-size: 1.2rem;
+}
+.newContact div,
+.newContact nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  justify-content: center;
+}
+.newContact nav {
+  border-top: 1px solid #ffffff50;
+  margin-top: 9vw;
+  padding: 2rem 0;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.newContact nav a:first-child {
+  margin-right: auto;
+  font-weight: 600;
+}
+.atelier :is(.firstNav, .newContact nav) a:not(.pill, .monogram):hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (max-aspect-ratio: 84/100) {
+  .paint {
+    background-image: url(/atelier/portrait.webp);
+    background-size: 100% auto;
+    background-position: 50% 46.4%;
+  }
+  .folio {
+    width: 62%;
+    top: 12%;
+    height: 73%;
+    padding: 3svh 5vw;
+    border-image: linear-gradient(
+        to bottom,
+        #fff9 0 26%,
+        transparent 34% 66%,
+        #fff9 75%
+      )
+      1;
+  }
+  .folio h1 {
+    font-size: min(13.6vw, 8.3svh);
+  }
+  .folio p {
+    font-size: clamp(19px, 2.86svh, 29px);
+    margin-bottom: 1.5svh;
+  }
+  .folio nav a {
+    font-size: clamp(17px, 2.45svh, 26px);
+    line-height: 1.22;
+  }
+  .folio > div {
+    background: radial-gradient(ellipse, #1c1918b3, transparent 73%);
+    text-shadow: 0 1px 4px #110904;
+  }
+  .storyScene {
+    align-items: end;
+    padding: 0 7% 15svh;
+  }
+  .storyScene h2 {
+    font-size: min(14vw, 7.9svh);
+  }
+  .scene-workshop h2 {
+    font-size: min(13vw, 7.6svh);
+  }
+  .scene-blueprint h2 {
+    font-size: min(16vw, 8.5svh);
+  }
+  .scene-code p {
+    font-size: clamp(16px, min(5vw, 2.7svh), 24px);
+    max-width: 16em;
+    margin-top: 1em;
+  }
+  .lit .turnModel {
+    margin-top: 1.5svh;
+  }
+  .lit .modelGrip {
+    left: 28.4%;
+    bottom: 48%;
+    width: min(56vw, 43svh);
+    height: min(59vw, 44svh);
+  }
+  .storyScene a {
+    margin-top: 2.2svh;
+  }
+  .scene-workshop {
+    background-position: 72% 50%;
+  }
+  .artStage.still .scene-blueprint {
+    background-image: url(/atelier/maquette-phone.webp);
+  }
+  .scene-blueprint {
+    background-size: auto 54%;
+    background-repeat: no-repeat;
+    background-position: 77% 19%;
+  }
+  .scene-code {
+    background-size: auto 65%;
+    background-position: 71% top;
+    background-repeat: no-repeat;
+  }
+  .storyScene:before {
+    background: linear-gradient(transparent 35%, #130b06e6 68%, #130b06);
+  }
+  .scene-blueprint:before {
+    background: linear-gradient(transparent 48%, #f2dabc 64%);
+  }
+  .storyIndex {
+    right: 7%;
+    left: 7%;
+    font-size: min(3.65vw, 18px);
+    gap: 5vw;
+    bottom: 3%;
+  }
+}
+@media (max-width: 820px) {
+  .firstNav {
+    padding: 16px 5vw;
+    gap: clamp(0.5rem, 10vw - 1.5rem, 1.1rem);
+    font-size: 14px;
+  }
+  .monogram svg {
+    height: 33px;
+  }
+  .firstNav .pill {
+    white-space: nowrap;
+    padding: 0.65em clamp(0.65em, 8vw - 1rem, 1em);
+  }
+  .servicesPaper {
+    grid-template-columns: 1fr;
+    gap: 2.6rem;
+    padding: 4rem 7vw;
+  }
+  .workshopArch {
+    width: min(64vw, 17rem);
+    justify-self: center;
+  }
+  .serviceList {
+    font-size: 1.35rem;
+  }
+  .serviceList h2 {
+    font-size: min(12vw, 4rem);
+  }
+  .galleryTop {
+    left: 6vw;
+    right: 6vw;
+    font-size: 14px;
+  }
+  .exhibit {
+    inset: 25% 5%;
+  }
+  .newContact {
+    padding: 25vw 5vw 2rem;
+  }
+  .newContact nav {
+    gap: 1rem;
+    margin-top: 20vw;
+  }
+  .newContact nav a:first-child {
+    width: 100%;
+  }
+}
+@media (min-aspect-ratio: 84/100) and (max-aspect-ratio: 14/10) {
+  .paint {
+    background-size: 100% 100%;
+  }
+  .folio {
+    width: 34%;
+    top: 14%;
+    height: 70%;
+  }
+  .folio h1 {
+    font-size: 6.8vw;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .firstNav {
+    padding: 10px 3vw;
+  }
+  .folio {
+    top: 10%;
+    height: 80%;
+    padding: 2.6svh;
+    width: 33vw;
+  }
+  .folio h1 {
+    font-size: 8svh;
+  }
+  .folio p {
+    display: none;
+  }
+  .folio nav a {
+    font-size: 4.5svh;
+  }
+  .descend {
+    display: none;
+  }
+  .storyScene a {
+    margin-top: 1rem;
+  }
+  .storyIndex {
+    bottom: 2%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prologue,
+  .artStage {
+    height: auto;
+  }
+  .cover,
+  .storyScene {
+    position: relative;
+    height: 100svh;
+    opacity: 1;
+  }
+  .storyScene:before,
+  .storyScene > div,
+  .storyScene h2 {
+    opacity: 1;
+    transform: none;
+  }
+  .storyStop {
+    top: var(--still);
+  }
+  .storyIndex {
+    display: none;
+  }
+
+  .scene-blueprint {
+    background-image: url(/atelier/maquette-desktop.webp);
+    background-size: 100% 100%;
+  }
+  @media (max-aspect-ratio: 84/100) {
+    .scene-blueprint {
+      background-image: url(/atelier/maquette-phone.webp);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.atelier) {
+    scroll-behavior: smooth;
+  }
+}
+.engravedArrow {
+  display: inline-block;
+  vertical-align: -0.11em;
+  flex-shrink: 0;
+}
+.pill .engravedArrow {
+  margin-left: 0.5em;
+}
+.plaque button {
+  display: grid;
+  place-items: center;
+}
+.atelier :is(h2, .folio h1, .folio nav a, .serviceList, .plaque a) {
+  letter-spacing: -0.04em;
+}
+.atelier .folio h1 i {
+  letter-spacing: -0.055em;
+}
+.galleryStage:after {
+  background: linear-gradient(
+    #100804d9,
+    transparent 28%,
+    transparent 60%,
+    #0c0604f7
+  );
+}
+.plaque small {
+  margin-top: 0.15rem;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .archPainting::before {
+      animation: archLight linear both;
+      animation-timeline: view();
+    }
+    @keyframes archLight {
+      from {
+        transform: translateY(-1%) scale(1.04);
+      }
+      to {
+        transform: translateY(1%) scale(1.04);
+      }
+    }
+  }
+}
+@media (max-aspect-ratio: 84/100) {
+  .folio > div {
+    position: relative;
+  }
+  .folio > div:before {
+    content: "";
+    position: absolute;
+    inset: -15% -26%;
+    background: radial-gradient(
+      ellipse,
+      #130e07c9,
+      #130e0760 54%,
+      transparent 74%
+    );
+    z-index: -1;
+  }
+  .folio nav a {
+    font-size: min(5.3vw, 2.38svh);
+  }
+  .folio p {
+    font-size: min(6.2vw, 2.85svh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery {
+    height: 100svh;
+  }
+}
+@media (min-aspect-ratio: 21/10) {
+  .folio {
+    top: 7%;
+    height: 82%;
+  }
+  .folio h1 {
+    font-size: 6.6svh;
+  }
+  .paint {
+    background-position: 50% 35.7%;
+  }
+}
+
+/* The opening and the gallery share a single sticky WebGL surface. */
+.relief {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  pointer-events: none;
+}
+.relief canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.artStage.lit .paint {
+  visibility: hidden;
+}
+.artStage.lit .cover,
+.artStage.lit .storyScene {
+  background: transparent;
+}
+.artStage.lit .cover:after {
+  opacity: calc(1 - var(--work));
+}
+.folio {
+  will-change: transform;
+  transform-origin: 50% 42%;
+  box-shadow:
+    0 8px 48px #17090418,
+    inset 0 1px #fff1;
+  background: linear-gradient(135deg, #fdf4da0c, transparent 37%, #18120a0e);
+}
+.folio::before,
+.folio::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #fff0c6;
+  box-shadow: 0 0 12px #ffd6809e;
+  transform: rotate(45deg);
+}
+.folio::before {
+  left: -3px;
+  top: -3px;
+}
+.folio::after {
+  right: -3px;
+  bottom: -3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .relief {
+    display: none;
+  }
+
+  .folio {
+    will-change: auto;
+  }
+}
+
+@media (max-aspect-ratio: 84/100), (max-width: 720px) {
+  .plaque a {
+    font-size: clamp(1.24rem, 5.2vw, 1.75rem);
+    line-height: 1.1;
+  }
+  .plaque small {
+    font-size: 0.82rem;
+    margin-top: 0.55rem;
+  }
+}
+
+/* The first drawing is independent of network and WebGL startup. */
+.construction {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: none;
+  color: #efcd94;
+  overflow: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .artStage[data-arriving] {
+    --open: 0;
+    --frame: clamp(0, calc((var(--open) - 0.12) * 2.4), 1);
+    --links: clamp(0, calc((var(--open) - 0.52) * 3), 1);
+  }
+  .artStage[data-arriving]:not(.lit) .cover {
+    background: #080705;
+  }
+  .artStage[data-arriving] .paint {
+    animation: stillStart 0.5s 1.6s backwards;
+  }
+  .artStage[data-arriving] .construction {
+    display: block;
+    opacity: calc(0.64 - var(--open) * 0.87);
+    animation: lineStart 2.2s both;
+  }
+  .construction g > * {
+    stroke-dasharray: 1;
+    animation: trace 1.56s cubic-bezier(0.14, 0.78, 0.13, 1) both;
+  }
+  .construction g > :nth-child(2n) {
+    animation-delay: 0.18s;
+  }
+  .artStage[data-arriving] .folio {
+    border-color: rgb(255 245 219 / calc(0.6 * var(--frame)));
+    border-image: none;
+    box-shadow: none;
+    background: none;
+  }
+  .artStage[data-arriving] .folio:before,
+  .artStage[data-arriving] .folio:after {
+    opacity: var(--frame);
+  }
+  .artStage[data-arriving] h1 {
+    animation: inscribe 0.84s 0.06s cubic-bezier(0.2, 0.74, 0.17, 1) both;
+    transform-origin: left top;
+  }
+  .artStage[data-arriving] .folio > div,
+  .artStage[data-arriving] .descend {
+    opacity: var(--links);
+    animation: stillStart 0.4s 2.6s forwards;
+  }
+  .artStage[data-arriving] .folio > div {
+    transform: translateY(calc((1 - var(--links)) * 1.25rem));
+  }
+  .artStage[data-arriving] .firstNav {
+    animation: stillStart 0.64s 0.24s backwards;
+  }
+  @keyframes inscribe {
+    0% {
+      clip-path: inset(-0.3em 100% -0.3em -0.2em);
+      opacity: 0;
+      transform: translateY(12%);
+    }
+    100% {
+      clip-path: inset(-0.3em -0.3em -0.3em -0.2em);
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes stillStart {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes trace {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes lineStart {
+    0% {
+      opacity: 0;
+    }
+    25% {
+      opacity: 0.43;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  .prologue {
+    height: calc(var(--travel) + 200svh);
+    margin-top: -100svh;
+    margin-bottom: -100svh;
+  }
+  .gallery:not(.flat) {
+    background: transparent;
+  }
+  .gallery.pending .galleryStage {
+    visibility: hidden;
+  }
+  .gallery.live .galleryStage {
+    opacity: var(--controls, 0);
+  }
+}

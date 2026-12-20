@@ -1,120 +1,153 @@
+import type { CSSProperties } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import { TopBar } from "@/app/TopBar";
 import { shareCard } from "@/app/site";
-import { notFound } from "next/navigation";
-import { ALL_PROJECTS } from "@/portal/work";
-import { STORIES, type Screen } from "../stories";
-import { Footer } from "@/footer/Footer";
+import { Arrow } from "@/atelier/Arrow";
+import { Contact } from "@/atelier/Contact";
+import { ALL_PROJECTS, PORTFOLIO } from "@/portal/work";
+import { STORIES } from "../stories";
 import { WorkPin } from "../WorkPin";
+import { ProjectPreview, StoryIndex } from "./Reader";
+import "../../atelier.css";
+import "./case.css";
 
-/** One page per project. Jack writes the story here; the live site is linked from here, not from the grid. */
 export function generateStaticParams() {
   return ALL_PROJECTS.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const p = ALL_PROJECTS.find((x) => x.slug === slug);
   if (!p) return { title: "Work, Build Different" };
   const title = `${p.name}, Build Different`;
+  const description = STORIES[p.slug].intro;
   return {
     title,
-    description: p.line,
+    ...(p.archived && { robots: { index: false } }),
+    description,
     alternates: { canonical: `/work/${p.slug}/` },
-    openGraph: shareCard(title, `/work/${p.slug}/`, p.line, { url: p.site, width: 1440, height: 900, alt: p.alt }),
+    openGraph: shareCard(title, `/work/${p.slug}/`, description, {
+      url: p.site,
+      width: 1440,
+      height: 900,
+      alt: p.alt,
+    }),
   };
 }
 
-/** the address as a visitor would type it */
-const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
-
-/**
- * A case study: the name at wordmark scale with the facts beside it, the site in a browser window, then the story
- * with each heading held in the left column while its text runs on the right. Screens from the build stand in a
- * phone on a lit stage. The next project closes the page.
- */
-export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const p = ALL_PROJECTS.find((x) => x.slug === slug);
-  if (!p) notFound();
-  const i = ALL_PROJECTS.indexOf(p);
-  const next = ALL_PROJECTS[(i + 1) % ALL_PROJECTS.length];
-  const address = p.url ? host(p.url) : "";
+function Name({ name }: { name: string }) {
+  const last = name.lastIndexOf(" ");
+  if (last < 0) return name;
   return (
     <>
-    <main className="wp cs">
-      <TopBar />
-      <header className="cs__head">
-        <a className="wp__back" href="/work">&larr; All work</a>
-        <h1 className="cs__title">{p.name}</h1>
-        <p className="cs__intro">{p.line}</p>
-        <dl className="cs__facts">
-          <div><dt>Type</dt><dd>{p.kind}</dd></div>
-          <div><dt>Scope</dt><dd className="cs__tags">{p.tags.join(", ")}</dd></div>
-          <div>
-            <dt>Live site</dt>
-            <dd>{p.url ? <a href={p.url} target="_blank" rel="noreferrer">{address}<Arrow /></a> : "Private build, no public link"}</dd>
-          </div>
-        </dl>
-      </header>
-
-      <figure className="cs__cover">
-        <div className="cs__window">
-          <div className="cs__chrome" aria-hidden="true">
-            <span className="cs__dots"><i /><i /><i /></span>
-            <span className="cs__url">{address || "Private build"}</span>
-          </div>
-          <img src={p.site} alt={p.alt} width={1440} height={900} />
-        </div>
-      </figure>
-
-      <article className="cs__body">
-        {(STORIES[p.slug]?.sections ?? []).map((sec) => (
-          <section className="cs__section" key={sec.h}>
-            <h2 className="cs__h">{sec.h}</h2>
-            <div className="cs__text">{sec.ps.map((t, k) => <p key={k}>{t}</p>)}</div>
-            {sec.screens && <Screens screens={sec.screens} name={p.name} />}
-          </section>
-        ))}
-        {p.url && (
-          <p className="cs__visit"><a className="cta" href={p.url} target="_blank" rel="noreferrer">Visit the live site</a></p>
-        )}
-      </article>
-
-      <a className="cs__next" href={`/work/${next.slug}`}>
-        <span className="cs__next-label">Next project</span>
-        <span className="cs__next-name">{next.name}<Arrow /></span>
-        <span className="cs__next-img" aria-hidden="true"><img src={next.site} alt="" width={1440} height={900} loading="lazy" /></span>
-      </a>
-      <WorkPin />
-    </main>
-    <Footer />
+      {name.slice(0, last)} <i>{name.slice(last + 1)}</i>
     </>
   );
 }
 
-/** screens from the build, each in a phone on a lit stage */
-function Screens({ screens, name }: { screens: Screen[]; name: string }) {
+export default async function ProjectPage({ params }: Props) {
+  const { slug } = await params;
+  const p = ALL_PROJECTS.find((x) => x.slug === slug);
+  if (!p) notFound();
+  const story = STORIES[p.slug];
+  const next = PORTFOLIO[(PORTFOLIO.indexOf(p) + 1) % PORTFOLIO.length];
   return (
-    <ul className={`cs__screens${screens.length === 1 ? " cs__screens--one" : ""}`} aria-label={`Screens from ${name}`}>
-      {screens.map((s) => (
-        <li key={s.src}>
-          <figure className="cs__screen">
-            <span className="phone">
-              <span className="phone__screen"><img src={s.src} alt={s.alt} width={1290} height={2796} loading="lazy" /></span>
-              <span className="phone__island" aria-hidden="true" />
+    <div
+      className="atelier case"
+      id="top"
+      style={{ "--mount": story.colour } as CSSProperties}
+    >
+      <a className="skip-link" href="#story">
+        Skip to the story
+      </a>
+      <TopBar />
+      <main>
+        <article>
+          <header className="caseHead">
+            <div className="caseMeta">
+              <Link href="/work/" prefetch={false}>
+                <Arrow angle={180} /> All work
+              </Link>
+              <span>{p.kind}</span>
+            </div>
+            <div className="caseLead">
+              <h1 className={p.name.length > 18 ? "longTitle" : undefined}>
+                <Name name={p.name} />
+              </h1>
+              <div>
+                <p>{story.intro}</p>
+                {p.url ? (
+                  <a
+                    className="visit"
+                    href={p.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Visit live site <Arrow />
+                  </a>
+                ) : (
+                  <small>Private system · Sample data shown</small>
+                )}
+              </div>
+            </div>
+          </header>
+          <ProjectPreview
+            name={p.name}
+            site={p.site}
+            alt={p.alt}
+            mobile={p.image}
+            app={slug === "ucl"}
+          />
+          <div className="reading" id="story">
+            <StoryIndex headings={story.sections.map((s) => s.h)} />
+            <div className="chapters">
+              {story.sections.map((section, idx) => (
+                <section key={section.h} id={`chapter-${idx + 1}`}>
+                  <h2>{section.h}</h2>
+                  {section.ps.map((t) => (
+                    <p key={t}>{t}</p>
+                  ))}
+                </section>
+              ))}
+              {p.url && (
+                <a
+                  className="visit"
+                  href={p.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Visit {p.name} <Arrow />
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+        <Link prefetch={false} className="another" href={`/work/${next.slug}/`}>
+          <div>
+            <span>
+              Next project <Arrow angle={0} />
             </span>
-            <figcaption>{s.caption}</figcaption>
-          </figure>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Arrow() {
-  return (
-    <svg className="cs__arrow" viewBox="0 0 20 12" width="20" height="12" aria-hidden="true" focusable="false">
-      <path d="M0 6h18.5M13.5 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
+            <h2>
+              <Name name={next.name} />
+            </h2>
+          </div>
+          <div className="nextImage">
+            <Image
+              src={next.site}
+              alt=""
+              width={1440}
+              height={900}
+              loading="lazy"
+            />
+          </div>
+        </Link>
+        <WorkPin />
+      </main>
+      <Contact />
+    </div>
   );
 }

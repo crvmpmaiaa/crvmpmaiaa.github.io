@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { ALL_PROJECTS } from "@/portal/work";
+import { PORTFOLIO } from "@/portal/work";
 import { SITE_URL } from "./site";
 
 export const dynamic = "force-static";
@@ -11,8 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page("/", 1),
     page("/work/", 0.8),
+    page("/services/3d-experiences/", 0.8),
     page("/about/", 0.6),
     page("/contact/", 0.6),
-    ...ALL_PROJECTS.map((p) => page(`/work/${p.slug}/`, 0.5)),
+    ...PORTFOLIO.map((p) => page(`/work/${p.slug}/`, 0.5)),
   ];
 }

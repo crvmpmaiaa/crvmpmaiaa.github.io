@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { TopBar } from "@/app/TopBar";
 import { shareCard } from "@/app/site";
 import { Footer } from "@/footer/Footer";
@@ -25,7 +26,7 @@ const SECTIONS: { h: string; ps: string[] }[] = [
     "A novelist and filmmaker. A magician who plays Premier League clubs. A pension software startup. A boxing gym, a groundworks contractor, a removals firm and a coach with clients on three continents. One page sites, product sites, and an iOS app with a back office behind it.",
   ]},
   { h: "Why the site looks like this", ps: [
-    "Most sites are rendered and forgotten. We wanted ours to feel carved: marble, sky and weight.",
+    "Our stonemason carries a hammer and a chisel. On his bench sits a laptop. We wanted to show what making something by hand looks like in a digital studio.",
     "It is also the pitch. If a browser can do this, it can do whatever your site needs.",
   ]},
 ];
@@ -46,7 +47,7 @@ export default function AboutPage() {
             {sec.ps.map((t, i) => <p key={i}>{t}</p>)}
           </section>
         ))}
-        <p><a className="cta" href="/work">See the work</a></p>
+        <p><Link prefetch={false} className="cta" href="/work">See the work</Link></p>
       </article>
     </main>
     <Footer />

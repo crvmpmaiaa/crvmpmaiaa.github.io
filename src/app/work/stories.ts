@@ -1,162 +1,288 @@
-/** The story behind each project, in the studio voice. Short sentences. No prices, no client staff names. */
-/** screens: phone captures shown under a section, each with a short caption naming the screen */
-export type Screen = { src: string; alt: string; caption: string };
-export type Story = { sections: { h: string; ps: string[]; screens?: Screen[] }[] };
+/** Project copy and presentation colours. Captures, public links and archive status live in portal/work. */
+export type Story = {
+  intro: string;
+  colour: string;
+  sections: { h: string; ps: string[] }[];
+};
 
 export const STORIES: Record<string, Story> = {
   ucl: {
+    intro:
+      "An iPhone app for crews on the road and a live view of the working day for the team in the office.",
+    colour: "#37596a",
     sections: [
-      { h: "Where they were", ps: [
-        "UCL run crews and vans across live sites every day. The admin behind that lived in spreadsheets, group chats and paper. Vehicle checks were photos on a phone. Timesheets were a Friday afternoon job for someone in the office. Nobody could say where a van was without ringing the driver.",
-        "They had tried an off the shelf app. It did one thing and charged for five. They wanted something built around how they actually work.",
-      ]},
-      { h: "What we built", ps: [
-        "An iOS app for the crew and a back office for the people running the business, both talking to one system.",
-        "Sign in that is actually secure. A crew calendar so everyone knows where they are on Monday. Vehicle inspections with photo evidence, submitted from the cab and stored properly. A live fleet map with every van, moving, parked or gone quiet, plus the journey history for each one. Timesheets and earnings that build themselves from the day, so the driver sees what they have made and the office sees the same number. A newsfeed for site updates and photos. And a back office with the whole picture: staff, vehicles, journeys, schedules, all exportable in one click when the accountant asks.",
-        "Rosters upload from the spreadsheet they already keep, so nobody had to change how they plan the week.",
-      ], screens: [
-        { src: "/images/work/ucl.webp", alt: "UCL app: the manager dashboard, with tiles for fleet, virtual yard, staff, projects, reports, compliance and health and safety", caption: "The manager dashboard" },
-      ]},
-      { h: "The hard bits", ps: [
-        "Tracking a van for a ten hour shift without flattening the phone is a real engineering problem. We built adaptive tracking that backs off when the vehicle is parked and wakes up when it moves, and it keeps going if the app is force quit.",
-        "Every screen was tested by people who use their phones with gloves on. When something broke in the field we fixed it the same day, usually before the crew clocked off.",
-      ]},
-      { h: "What it saved them", ps: [
-        "One system instead of a stack of subscriptions, which alone paid for the build. The Friday timesheet job disappeared. Vehicle checks stopped being lost. The office got hours back every week that used to go on chasing, checking and retyping. And the business finally has its own data, in one place, that it can grow on.",
-      ]},
+      {
+        h: "The Friday timesheets",
+        ps: [
+          "On Friday afternoons, someone at UCL had to piece the week back together. Hours were in spreadsheets, changes were in group chats and the photos from a vehicle check might still be on a driver’s phone.",
+          "Even a simple question could mean another call to a busy crew. Where’s the van?",
+        ],
+      },
+      {
+        h: "One shift, two views",
+        ps: [
+          "The office still plans the week in its usual spreadsheet. Once the rota goes up, each crew member can see where they’re due on Monday. A driver can photograph a fault from the cab and attach it to the vehicle check there and then.",
+          "Back at the office, the same shift appears alongside the rest of the fleet. Managers can see which vans are moving, which are parked and when each one last reported in. They can also look back over a journey.",
+          "Hours and earnings build up as the day goes on. The person doing the shift and the person running payroll see the same figures.",
+        ],
+      },
+      {
+        h: "Ten hours on a battery",
+        ps: [
+          "Tracking a van for a ten-hour shift puts a lot of pressure on a phone battery. We made the app ease off when the van parks and pick up again when it moves.",
+          "The crew tested the screens out on site, sometimes with gloves on. A button that looks perfectly reasonable at a desk can feel very small in a yard.",
+        ],
+      },
+      {
+        h: "Friday, revisited",
+        ps: [
+          "By the end of the week, the timesheets are already there. The office can export the figures for the accountant and find each vehicle check against the right van. That gave the team hours back every week.",
+        ],
+      },
     ],
   },
   "cm-taylor": {
+    intro:
+      "A home for Craig Taylor’s books, films and essays, with the feel of an art book and an editor he can run himself.",
+    colour: "#596451",
     sections: [
-      { h: "Where he was", ps: [
-        "Craig is a novelist, a screenwriter and a filmmaker, and his site said none of that. He had built it himself on a template. It listed the books, tacked the essays on at the bottom and had nowhere to put the films at all.",
-        "He knew exactly what he wanted it to feel like. An art book. Quiet architecture, with his own work providing the colour. He just could not get it out of his head and onto the screen.",
-      ]},
-      { h: "What we built", ps: [
-        "A site that opens on his own footage. Each visit plays a different film in the hero, silent until you ask for sound. Sections turn like the page of a book.",
-        "Every novel has its own page, with a jacket cut from one of his paintings. Every film has a page with the trailer, the festival laurels and the story behind it. The essays pull straight from his newsletter and update themselves every week without him touching anything.",
-        "Then the part he did not expect: a plain English editor, built just for him. He logs in, changes a page, hits publish, and it goes live. No developer, no ticket, no waiting. There is a manual inside it, written in his language, not ours.",
-      ]},
-      { h: "How it went", ps: [
-        "He sent one round of notes. We shipped them the same day. He sent a second, and we shipped those the same day too. It went live a few weeks after the brief and he has been running it himself ever since.",
-      ]},
+      {
+        h: "Beyond the bookshelf",
+        ps: [
+          "Craig is a novelist, screenwriter and filmmaker. The template he’d used for his first site had room for the books. His essays ended up at the foot of the page and his films had nowhere to go.",
+          "He wanted the feeling of opening an art book. Quiet pages, with all the colour coming from the work itself.",
+        ],
+      },
+      {
+        h: "A different opening",
+        ps: [
+          "We made Craig’s own footage the front door. The site picks a film for each visit and plays it silently until the visitor turns the sound on. Moving between sections feels like turning a page.",
+          "Each novel has a jacket cut from one of his paintings. The film pages bring together trailers, festival laurels and the stories behind the productions. New essays arrive straight from his newsletter.",
+        ],
+      },
+      {
+        h: "The author’s copy",
+        ps: [
+          "We built Craig an editor with a short manual in his own language. He can sign in, change a page and publish it himself.",
+          "Two rounds of notes came back during the build. We turned each around the day it arrived and launched a few weeks after the brief. Craig has run the site ever since.",
+        ],
+      },
     ],
   },
   "spencer-lynch": {
+    intro:
+      "A showreel and booking site for Liverpool magician Spencer Lynch, designed around the small details of a deck of cards.",
+    colour: "#775231",
     sections: [
-      { h: "Where he was", ps: [
-        "Spencer is one of the most booked magicians in the north west. Premier League clubs, global brands, television. His website was fifteen years old and looked it. Prospects who had just seen him perform were landing on something that undersold him badly.",
-        "He wanted something he would be proud to send.",
-      ]},
-      { h: "What we built", ps: [
-        "The look is a card maker's library: black, cream and foiled gold. Restrained, expensive, no gimmicks, because the man is the gimmick.",
-        "It opens on a cinematic showreel. Then the credentials, laid out as playing cards that tilt and catch the light as you move across them. The stadium years, the boardroom work, the charities, the broadcasters. An about page with a guarantee that only someone this confident would put in writing. A booking page that gets to the point.",
-        "There are things hidden in it too, for the curious. A site for a magician ought to have a trick or two up its sleeve.",
-      ]},
-      { h: "The detail", ps: [
-        "The site had to work on any phone a prospect might pull out at a wedding, including old ones. So it does. It is fast, it is found by Google for the searches that matter, and enquiries go straight to his phone.",
-      ]},
+      {
+        h: "After the show",
+        ps: [
+          "The best time to book Spencer might be five minutes after seeing him perform. Someone at a wedding takes out their phone, looks him up and sends the link to a friend.",
+          "That link led to a fifteen-year-old website. In the meantime Spencer had performed for Premier League clubs, appeared on television and worked with international brands.",
+        ],
+      },
+      {
+        h: "A deck of credentials",
+        ps: [
+          "We borrowed the black, cream and foiled gold of a playing card box. The showreel opens the site, then a deck of cards tells the story of the stadiums, boardrooms, charities and broadcasters he’s worked with.",
+          "Move across a card and it tilts, catching the light along its edge. There are a few other tricks tucked away for anyone curious enough to look.",
+        ],
+      },
+      {
+        h: "From guest to booking",
+        ps: [
+          "The site had to work on older phones too, from the first frames of the film through to the booking form. Enquiries go straight to Spencer’s phone, so he can pick up the conversation after the show.",
+        ],
+      },
     ],
   },
   pensionable: {
+    intro:
+      "A product site that shows actuaries how Diorama turns a pension scheme’s paperwork into calculations they can check.",
+    colour: "#435e87",
     sections: [
-      { h: "Where they were", ps: [
-        "PensionAble is a startup taking on one of the slowest corners of finance. Pension scheme calculations that take consultancies months, they can do in days, audited and explained. New company, serious product, no website.",
-        "They needed a site that would put them in front of actuaries and scheme administrators and be taken seriously in the first five seconds.",
-      ]},
-      { h: "What we built", ps: [
-        "Four pages that say exactly what it does and who it is for. No hype, because the audience does not buy hype. A dark hero with a slow, living shader behind the headline, so it feels like technology without shouting about it. A how it works page that walks through the process step by step. A demo page and a contact page that get straight to a conversation.",
-        "The palette is navy and teal, the type is clean, and every sentence was cut until it earned its place.",
-      ]},
-      { h: "How it went", ps: [
-        "Brief to live site in a weekend. It has been the front door for their conversations with the industry since.",
-      ]},
+      {
+        h: "A question of trust",
+        ps: [
+          "PensionAble turns months of work on a pension scheme into days. Our job was to explain how it works to the actuaries and scheme administrators who would have to trust the results.",
+          "Speed was only part of the story. Someone responsible for a pension calculation needs to see where the answer came from.",
+        ],
+      },
+      {
+        h: "Show the working",
+        ps: [
+          "We put a set of sample calculations in the opening screen. Each row pairs a recognisable rule with a result and a check. It gives a visitor something concrete to look at before they book a demo.",
+          "The rest of the site follows the documents through Diorama. A deed, notes and workbooks go in. The team gets a calculation engine and a scheme guide they can audit.",
+        ],
+      },
+      {
+        h: "The first conversations",
+        ps: [
+          "The first version went from brief to launch in a weekend. It gave the founders a link to send ahead of meetings and a way for scheme administrators to request a demonstration.",
+        ],
+      },
     ],
   },
   "we-speak-to-robots": {
+    intro:
+      "A nine-page site that walks a business owner through an AI audit, the work that follows and how the fees add up.",
+    colour: "#26574d",
     sections: [
-      { h: "Where they were", ps: [
-        "We Speak to Robots is an AI consultancy for businesses that know they should be using this stuff and have no idea where to start. They audit, they build, they hand over. They needed a site that made a confusing subject feel simple.",
-      ]},
-      { h: "What we built", ps: [
-        "Nine pages in a dark navy and mint palette, with a 3D graphic floating in the hero. The pitch is one line: we talk to AI so you don't have to. Services, solutions and a pricing model built around a free consultation, an audit and a share of the savings, so a client only pays when it works.",
-        "The team page uses real people and real photos. The whole design system is written down so every future piece of the brand matches.",
-      ]},
-      { h: "The detail", ps: [
-        "Every animation on the page had to survive on a mid range Android on 4G. They do. Booking goes straight into the calendar.",
-      ]},
+      {
+        h: "Before the first call",
+        ps: [
+          "People coming to We Speak to Robots often knew they wanted help with AI. What they needed to know was where to start, who would do the work and how they’d know it had paid off.",
+        ],
+      },
+      {
+        h: "Following the money",
+        ps: [
+          "We laid out the route from a free consultation to an audit, then explained how a share of the savings becomes part of the fee. Visitors can meet the team and book straight into the calendar.",
+          "A floating 3D graphic introduces the navy and mint palette. We documented the type, colour and layout choices so the team can carry them through to the next piece of work.",
+        ],
+      },
+      {
+        h: "On a mobile connection",
+        ps: [
+          "We tested the animation on a mid-range Android phone over 4G. That gave us a useful benchmark for how much movement we could keep while people were trying to read and book.",
+        ],
+      },
     ],
   },
   "jack-crump": {
+    intro:
+      "A personal photography experiment that started with a table of loose prints and a phone full of landscapes.",
+    colour: "#635744",
     sections: [
-      { h: "Why", ps: [
-        "This one is ours. I take photographs on my phone, mostly landscapes and buildings, and I had an idea for a portfolio where the pictures drift across the screen like a table of prints. I wanted to see if it was possible.",
-      ]},
-      { h: "What we built", ps: [
-        "A grid of photographs that floats and settles as you move. Nothing between you and the images: no menus, no captions until you want them, no chrome. Click a picture and it fills the screen. That is the whole site, on purpose.",
-      ]},
-      { h: "What it taught us", ps: [
-        "Most of the motion work you see on client sites started as an experiment here. It is where we find out what a browser can do before we promise it to anyone.",
-      ]},
-    ],
-  },
-  "blue-shed": {
-    sections: [
-      { h: "Where they were", ps: [
-        "The Blue Shed Group coaches professionals who want to lead themselves better. Clients on three continents, all found by word of mouth. They needed a place to send people that explained the work and made it easy to book a call.",
-      ]},
-      { h: "What we built", ps: [
-        "A calm, single page site. Who it is for, how the programmes run, what past clients say, and a book a call button that goes straight to the diary. An online business card that does the introduction so the first conversation can go deeper.",
-      ]},
+      {
+        h: "A table of prints",
+        ps: [
+          "I take photographs on my phone, mostly of landscapes and buildings. I wanted to recreate the pleasure of moving prints around a table and noticing two pictures that belong beside each other.",
+        ],
+      },
+      {
+        h: "A little drift",
+        ps: [
+          "I built a grid that drifts as you move and settles when you stop. Pick a picture and it fills the screen. The captions stay out of sight until you want them.",
+          "The interesting part was the moment after you let go. Too much movement and you lose the photograph you came for. Too little and the table feels stuck.",
+        ],
+      },
+      {
+        h: "Back in the studio",
+        ps: [
+          "This portfolio became a place to try out motion ideas before using them on a client project. It’s much easier to judge the timing of a transition when you care about the picture at the other end.",
+        ],
+      },
     ],
   },
   "d-farquharson": {
+    intro:
+      "A portfolio of groundworks and construction across Perthshire and Fife, built for the moment someone recommends a contractor.",
+    colour: "#34485d",
     sections: [
-      { h: "Where they were", ps: [
-        "A groundworks and building contractor working across Perthshire and Fife. Accredited, insured, busy, and invisible online. Every job came through recommendation, and every recommendation ended with someone searching the name and finding nothing.",
-      ]},
-      { h: "What we built", ps: [
-        "A site that does what a good site visit does. Services laid out plainly. A gallery of finished work: drainage, foundations, stonework, driveways. The accreditations where people look for them. A quote form that lands in their inbox with the details already filled in.",
-        "It is built to be found. Sitemap, search titles, fast loading on a phone in a field with one bar of signal.",
-      ]},
-      { h: "How it went", ps: [
-        "Live since spring. Updated as new work comes in. It is the first thing a prospect sees now, and it looks like the business it represents.",
-      ]},
-    ],
-  },
-  "waterloo-abc": {
-    sections: [
-      { h: "Where they were", ps: [
-        "Waterloo ABC is a boxing club in Liverpool that has been turning kids into fighters and adults into fitter versions of themselves for years. Sessions cost a few pounds. Word got around the neighbourhood but not much further.",
-      ]},
-      { h: "What we built", ps: [
-        "One page with everything a parent or a nervous first timer needs. The classes, from children's sessions to ladies fitness to competition training. The weekly timetable. Real photos from the gym. The coaches. Reviews pulled from the people who actually train there. The map, the address, and the answers to the questions everyone asks before they walk in.",
-        "No forms, no fuss. You read it, you turn up.",
-      ]},
+      {
+        h: "After a recommendation",
+        ps: [
+          "Most jobs came through word of mouth. The next thing a homeowner did was search for the name. There was very little online to show them the scale or quality of the work.",
+        ],
+      },
+      {
+        h: "A site visit in pictures",
+        ps: [
+          "We organised the gallery around the jobs people ask about, from drainage and foundations to stonework and driveways. A homeowner can find a similar job, check the contractor’s accreditations and ask for a quote.",
+          "The form gathers the details the team needs to start pricing a job and sends them straight to the office.",
+        ],
+      },
+      {
+        h: "Out in the field",
+        ps: [
+          "We kept the pages light enough to load on a phone in a field with patchy reception. The gallery grows as the team finishes new jobs.",
+        ],
+      },
     ],
   },
   "brickin-awesome": {
+    intro:
+      "A one-page website for a brickwork specialist covering Wrexham and North Wales.",
+    colour: "#91492f",
     sections: [
-      { h: "Where they were", ps: [
-        "Fifteen years of brickwork, repointing and chimney repairs across Wrexham and North Wales, and not a single page online to show for it.",
-      ]},
-      { h: "What we built", ps: [
-        "A one page site that does the job of a van livery and a business card at once. What they do, where they work, why they are worth calling, and how to get in touch. Built to load instantly and read well on a phone, because that is where every enquiry starts.",
-      ]},
+      {
+        h: "Fifteen years of brickwork",
+        ps: [
+          "The team had spent fifteen years repointing walls, repairing chimneys and building across North Wales. A homeowner looking them up online had very little to go on.",
+        ],
+      },
+      {
+        h: "Will they come to us?",
+        ps: [
+          "We put the two things a homeowner needs first high on the page. Can they do this particular repair? Do they cover our town?",
+          "The rest of the page shows the team’s experience and gives visitors a direct way to get in touch. We designed it around the phone someone might be holding as they stand outside looking at the wall.",
+        ],
+      },
+    ],
+  },
+  "blue-shed": {
+    intro:
+      "A single page that introduces a coaching practice to prospective clients across three continents.",
+    colour: "#50647c",
+    sections: [
+      {
+        h: "An introduction by email",
+        ps: [
+          "The Blue Shed Group grew through personal recommendations. The coaches wanted a link they could pass on with each introduction, wherever in the world the next conversation happened.",
+        ],
+      },
+      {
+        h: "Making the first call count",
+        ps: [
+          "We put the programmes, the coaches’ approach and the experiences of past clients together on one page. Visitors can choose a time straight from the diary. By the time they meet, both sides can get into what the client wants to work on.",
+        ],
+      },
+    ],
+  },
+  "waterloo-abc": {
+    intro:
+      "A guide to a Liverpool boxing club for anyone about to walk through the gym doors for the first time.",
+    colour: "#31445c",
+    sections: [
+      {
+        h: "The first session",
+        ps: [
+          "A parent looking for a children’s class and a boxer preparing for competition need different sessions. Both want to know when to turn up, what it costs and who will be there.",
+        ],
+      },
+      {
+        h: "Inside the gym",
+        ps: [
+          "We brought the weekly timetable, classes and coaches together on one page. Photos from the gym and reviews from members give newcomers a feel for the room. The map and address get them to the door.",
+        ],
+      },
     ],
   },
   lemovals: {
+    intro:
+      "A scroll-driven film and a short quote form for a removals team on the Sefton coast.",
+    colour: "#415976",
     sections: [
-      { h: "Where they were", ps: [
-        "Lemovals is a removals and man with a van service on the Sefton coast. Good reviews, a full diary, and a phone number on Facebook. They wanted to look like the professional operation they already were and stop losing quotes to companies with a website.",
-      ]},
-      { h: "What we built", ps: [
-        "It opens on a film of a move that plays as you scroll, so the first thing you see is the van, the crew and the job done. Then four services, each with its own page. Clear pricing. A quote form that asks the five things they need and nothing else, and lands on their phone in seconds.",
-        "A page for each area they cover, so someone in Formby searching for a removals company finds them first.",
-      ]},
-      { h: "The detail", ps: [
-        "The scroll film was rebuilt three times until it ran smoothly on a cheap phone on mobile data. Nobody quotes a removal from a desktop.",
-      ]},
+      {
+        h: "Beyond the Facebook page",
+        ps: [
+          "Lemovals had good reviews and a full diary. Their online presence came down to a phone number on Facebook. They wanted people comparing removal firms to be able to see the pricing and ask for a quote online.",
+        ],
+      },
+      {
+        h: "Moving day",
+        ps: [
+          "The opening film follows a move as you scroll. From there each of the four services has its own page, and the quote form asks the five questions the team needs to price a job.",
+          "We also gave the areas they cover their own pages, so someone looking for a move in Formby can go straight to the local service.",
+        ],
+      },
+      {
+        h: "A film that travels",
+        ps: [
+          "We rebuilt the scroll sequence three times, testing on an inexpensive phone with mobile data until the film kept pace with a thumb.",
+        ],
+      },
     ],
   },
 };
