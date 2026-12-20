@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5019'/%3E%3Cpath d='M6 12v8m5-12v16m5-20v24m5-16v8m5-11v14' stroke='black' stroke-width='3'/%3E%3C/svg%3E">
+<title>Offbeat | Pocket Rhythm</title>
+<meta name="description" content="Play eight synthesised drum sounds, build a bass line and a 32-step beat and take it with you as a WAV file.">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<main>
+<header>
+<a href="#" aria-label="Offbeat home"><svg viewBox="0 0 58 38" fill="currentColor" aria-hidden="true"><path d="M0 24V14H7V24ZM10 32V6H17V32ZM20 38V0H27V38ZM30 27V11H37V27ZM40 34V4H47V34ZM50 24V14H57V24Z"/></svg>offbeat</a>
+<nav aria-label="Explore the OB–08"><button data-go="0" aria-current="step">Overview</button><button data-go="1">Inside</button><button data-go="2">Pads</button><button data-go="3">Studio</button></nav>
+<button id="jump" data-go="3">Studio</button><button id="play" aria-pressed="false"><i></i><span>Play loop</span></button>
+</header>
+<div id="stage"><div id="shade"></div><canvas id="instrument" aria-label="3D OB–08 drum machine. Tap a pad to play."></canvas></div>
+<div id="night"></div>
+<section id="intro">
+<h1>Pocket<br>Rhythm<span>.</span></h1>
+<p>The OB–08 portable drum machine.<br>Eight sounds at your fingertips.</p>
+</section>
+<section id="inside" inert>
+<h2>Inside<br>the beat<span>.</span></h2>
+<p>Every hit starts with a wave or a burst of noise. Hear how they come together.</p>
+<div id="voices"><button data-hit="4">Kick</button><button data-hit="5">Snare</button><button data-hit="2">Hi-hat</button></div>
+</section>
+<section id="live" inert>
+<h2>Play it<span>.</span></h2>
+<p>Tap a pad or use the keys below.<br>Drag the dials to change tone and level.</p>
+<div id="keys"></div>
+<div id="acidPads" role="group" aria-label="Acid sounds"></div>
+</section>
+<section id="sequencer" aria-label="Loop sequencer" inert>
+<div id="desk">
+<div class="rack">
+<select id="preset" aria-label="Pattern memory"></select>
+<div id="tempo"><button id="slower" aria-label="Slower">−</button><label><input type="number" id="bpm" min="40" max="300" value="108" aria-label="Tempo in beats per minute"> BPM</label><button id="faster" aria-label="Faster">+</button></div>
+<button id="rec" aria-pressed="false">Record</button>
+<button id="fill" aria-pressed="false">Fill</button>
+<button id="hold" aria-pressed="false">Step loop</button>
+<button id="midi" aria-pressed="false">MIDI in</button><button id="help">How to play</button>
+</div>
+<div class="switches">
+<div role="group" aria-label="Sound controls" id="tabs"><button data-tab="kit">Drums</button><button data-tab="bass">Bass</button><button data-tab="fx">Effects</button><button data-tab="edit">Edit step</button></div>
+<div id="pages"><label>Length <input id="length" aria-label="Pattern length" type="number" min="1" max="32" value="16"></label><button id="one">1–16</button><button id="two">17–32</button><button id="three" hidden>17–24</button><button id="four" hidden>25–32</button></div>
+</div>
+<div id="strip"></div>
+<div id="acidBank" role="group" aria-label="Bass sound" hidden></div>
+<div id="piano" hidden></div>
+<div id="steps" role="group" aria-label="Sequence. Use arrows to move and space to toggle."></div>
+<div id="tools">
+<button id="undo" disabled>Undo</button>
+<button id="clear">Clear</button>
+<button id="reset">Reload</button>
+<button id="copy">Copy slot</button>
+<button id="random">Randomise</button>
+<button id="shiftLeft" aria-label="Shift pattern left">←</button><button id="shiftRight" aria-label="Shift pattern right">→</button>
+<button id="save">Save WAV<svg viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg></button>
+</div>
+<div id="hint" role="status"></div>
+</div>
+</section>
+<footer>
+<button id="next"><em><svg viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></svg></em><span>Look inside</span></button>
+<div id="finish"><output>Chalk</output><button style="--c:#e1dfd5" aria-label="Chalk" aria-pressed="true"></button><button style="--c:#373839" aria-label="Carbon" aria-pressed="false"></button><button style="--c:#ff5019" aria-label="Signal" aria-pressed="false"></button></div>
+<button id="back" data-go="2" hidden>Back to pads</button>
+</footer>
+</main>
+<dialog id="guide">
+<form method="dialog"><button autofocus>Close</button></form><h2>First beat<span>.</span></h2>
+<p>Press <strong>Play loop</strong>. Try the four starter patterns, or pick an empty slot. Changes save in this browser. Copy to an empty slot to keep a version.</p>
+<p><strong>Drums</strong> · Tap a square to add a hit. Tap a sound name to hear it and turn its dials. Use M to mute a row. Drag a dial up or right, or focus it and use arrow keys.</p>
+<p><strong>Bass</strong> · Pick a note on the little keyboard and place it in the bass row. Try turning Cutoff while it plays. In Edit step, select a note and turn on Slide to glide into the next note, or Tie to hold the previous one.</p>
+<p><strong>Acid</strong> · Play Z, X, C or V for a squelch, zap, bubble or pitch slide. Record captures each sound. In Bass, pick a sound for the whole line or choose Edit step to change a single note.</p>
+<p><strong>Record</strong> · Arm Record, start the loop and play Q W E R / A S D F or the bass keys. Hits snap to the nearest step. Space starts and stops when the page has focus.</p>
+<p><strong>Edit step</strong> · Select a square to set volume, probability, repeats or accent. Fill adds a drum roll. Step loop repeats the current step. Randomise changes the selected sound only.</p>
+<p><strong>MIDI in</strong> · In a compatible browser, enable MIDI in and allow keyboard access. Channel 10 plays drums, other channels play bass.</p>
+<p><strong>Save WAV</strong> renders one cycle of your pattern in stereo. Live fills and step looping are for performance only. Use Undo to reverse edits, or Reload to restore a slot’s starting pattern.</p>
+</dialog>
+<div id="track" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+<script type="module" src="studio.js"></script>
+</html>

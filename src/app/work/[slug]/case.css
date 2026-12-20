@@ -480,3 +480,17 @@ html:has(.viewer[open]) {
     gap: 2vw;
   }
 }
+
+.beatPreview {
+  margin: 1.5rem 0 0;
+  padding-block: 1rem;
+  border-block: 1px solid var(--rule);
+}
+.beatPreview figcaption {
+  font: 500 1rem/1.4 var(--font-body);
+  margin-bottom: 0.65rem;
+}
+.beatPreview audio {
+  display: block;
+  width: 100%;
+}

@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page("/", 1),
     page("/work/", 0.8),
+    page("/offbeat/", 0.7),
+    page("/blog/offbeat/", 0.7),
     page("/services/3d-experiences/", 0.8),
     page("/about/", 0.6),
     page("/contact/", 0.6),

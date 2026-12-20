@@ -249,7 +249,7 @@ export async function makeStage(
   veil.frustumCulled = false;
   veil.renderOrder = 20;
   scene.add(veil);
-  const model = makeMaquette(scene);
+  const model = makeMaquette(scene, sites.length);
   let hall: ReturnType<typeof makeHall> | undefined;
   const glass = new T.WebGLRenderTarget(1, 1, {
     colorSpace: T.SRGBColorSpace,
@@ -335,6 +335,8 @@ export async function makeStage(
       dust.material.uniforms.ratio.value = ratio;
       dust.material.uniforms.resolution.value = pixelRatio;
     }
+    // A gallery deep link can make the hall the very first rendered frame.
+    if (!canvas.parentElement) host.append(canvas);
     if (hall && chapter > 0.69) {
       const aspect = w / h;
       const box = monitor(aspect, chapter);
@@ -386,7 +388,6 @@ export async function makeStage(
       t > 0.24 && t < 0.81 ? count : Math.ceil(count * 0.043),
     );
     renderer.render(scene, camera);
-    if (!canvas.parentElement) host.append(canvas);
   }
   return {
     draw,

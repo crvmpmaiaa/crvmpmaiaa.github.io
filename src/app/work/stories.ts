@@ -6,6 +6,41 @@ export type Story = {
 };
 
 export const STORIES: Record<string, Story> = {
+  offbeat: {
+    intro:
+      "A drum machine built for the browser. Take it apart with a scroll, put it back together and play it.",
+    colour: "#923a1e",
+    sections: [
+      {
+        h: "A sold-out drum machine",
+        ps: [
+          "Every shop we tried had sold out of the pocket drum machine we wanted.",
+          "That gave us an idea for a studio project. How much of the fun of a little box with knobs and buttons could we get into a web page?",
+        ],
+      },
+      {
+        h: "From the case to the circuit board",
+        ps: [
+          "Scroll down and the pads lift clear of the case. Underneath, you can see the contacts on the circuit board. Keep going and the parts settle back into place, facing you.",
+          "Those eight pads are ready to play. Tap one and it moves under your finger. On a laptop, two rows of keys let you play with both hands.",
+        ],
+      },
+      {
+        h: "Four ways to play one bass line",
+        ps: [
+          "The clip below plays the same bar four times. Listen to the bass. First it squelches, then it drops in pitch, bubbles back up and finally melts away.",
+          "Offbeat makes those sounds in the browser. Open Studio, choose Acid test and try the Bass controls. You can change the sound of the whole line or give a single note a different voice.",
+        ],
+      },
+      {
+        h: "Take the beat with you",
+        ps: [
+          "On a phone, eight steps fit under your thumbs at a time. On a bigger screen you can see sixteen. Both give you the same 32 steps to work with.",
+          "The browser remembers your patterns. When you’ve got something worth keeping, save a stereo WAV and drop it into a recording session.",
+        ],
+      },
+    ],
+  },
   ucl: {
     intro:
       "An iPhone app for crews on the road and a live view of the working day for the team in the office.",

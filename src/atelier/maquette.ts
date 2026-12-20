@@ -3,7 +3,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 
 // A study for the gallery. Build the stone courses separately so that the
 // visitor can take the building apart by turning the scroll wheel backwards.
-export function makeMaquette(scene: T.Scene) {
+export function makeMaquette(scene: T.Scene, bays: number) {
   const root = new T.Group();
   const courses = Array.from({ length: 4 }, () => new T.Group());
   root.add(...courses);
@@ -42,8 +42,8 @@ export function makeMaquette(scene: T.Scene) {
   disc(0, 0.937, -0.697, 0.05, stone);
   disc(0, 0.88, -0.66, 0.03, gold);
   disc(0, 0.85, -0.634, 0.03, stone);
-  // A ring of five open arches. Double colonnettes at each pier.
-  const bays = 5;
+  // Match the arches in the full-size gallery as the collection grows.
+  const archScale = Math.sin(Math.PI / bays) / Math.sin(Math.PI / 5);
   for (let k = 0; k < bays; k++) {
     const angle = (tau * k) / bays;
     for (const side of [-1, 1]) {
@@ -88,7 +88,7 @@ export function makeMaquette(scene: T.Scene) {
       add(
         2,
         c,
-        new T.TorusGeometry(r, t, 8, 40, Math.PI),
+        new T.TorusGeometry(r, t, 8, 40, Math.PI).scale(archScale, 1, 1),
         0.052,
         0,
         0.654,

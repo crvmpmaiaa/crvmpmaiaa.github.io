@@ -1,0 +1,62 @@
+.acidPost .caseHead h1 {
+  margin: clamp(1rem, 3vw, 3.75rem) 0 0;
+  font-size: min(9vw, 9.5rem);
+  line-height: .99;
+  font-weight: 550;
+  letter-spacing: -.065em;
+}
+.acidPost h1 i {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: #893b1d;
+  letter-spacing: -.05em;
+}
+.acidPost .standfirst {
+  font-size: clamp(1.23rem, 2vw, 2.1rem);
+  line-height: 1.35;
+  max-width: 48ch;
+  margin-top: 1.35em;
+  letter-spacing: -.03em;
+  text-wrap: pretty;
+}
+.listen {
+  margin-top: clamp(2rem, 4vw, 4rem);
+  border-block: 1px solid var(--rule);
+  padding-block: 1.25rem 1.5rem;
+}
+.listen figcaption, .listen button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(1rem, 1.35vw, 1.4rem);
+  font-weight: 500;
+}
+.listen figcaption span, .studioShot figcaption {
+  color: #675342;
+  font-size: .94rem;
+}
+.listen > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .55rem;
+  margin-top: 1rem;
+}
+.listen button {
+  min-height: 3.6rem;
+  background: var(--night);
+  color: var(--paper);
+  padding: 0 1.3em;
+  cursor: pointer;
+}
+.listen button svg { color: #ff9566; }
+.listen button:hover { background: #64361e; }
+.listen button[aria-pressed=true] { background: #ff7841; color: #19170f; }
+.listen button[aria-pressed=true] svg { color: inherit; }
+.studioShot { margin-top: 2rem; }
+.studioShot img { width: 100%; height: auto; }
+.studioShot figcaption { margin-top: .7rem; line-height: 1.45; }
+@media (max-width: 670px) {
+  .acidPost .caseHead h1 { font-size: 12.25vw; }
+  .listen > div { grid-template-columns: repeat(2, 1fr); }
+  .listen button { padding-inline: 1rem; }
+}

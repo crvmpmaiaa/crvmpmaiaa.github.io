@@ -15,6 +15,17 @@ export type Project = {
 };
 
 export const ALL_PROJECTS: Project[] = [
+  {
+    slug: "offbeat",
+    name: "Offbeat",
+    kind: "Interactive instrument",
+    tags: ["studio project", "3D", "web audio"],
+    line: "A pocket drum machine you can play in a browser. Tap out a rhythm, dial in an acid bass line and save the loop as a WAV.",
+    image: "/images/work/offbeat.webp",
+    site: "/images/work/sites/offbeat.webp",
+    alt: "Offbeat’s cream and orange drum machine with eight pads and a glowing tempo display",
+    url: "/offbeat/",
+  },
   { slug: "pensionable", name: "PensionAble", kind: "Product site", tags: ["saas", "fintech", "product"], line: "Modern pension scheme software: an AI calculation engine that turns deeds, notes and workbooks into a full auditable scheme guide in days, not months.", image: "/images/work/pensionable.webp", site: "/images/work/sites/pensionable.webp", alt: "PensionAble site: calcs solved with Diorama", url: "https://pensionable.ai/" },
   { slug: "ucl", name: "UCL", kind: "iOS app and backend", tags: ["ios", "backend", "operations"], line: "Shifts, vehicles, earnings and safety for a working crew, with the reporting the business needed behind it.", image: "/images/work/ucl.webp", site: "/images/work/sites/ucl-back-office.webp", alt: "UCL back office showing crew hours, fleet checks and site activity with sample data", url: "" },
   { slug: "spencer-lynch", name: "Spencer Lynch", kind: "Website", tags: ["entertainment", "personal brand", "scroll film"], line: "A cinematic site for a Liverpool magician, built around bold type, dark luxury and a scroll driven showreel.", image: "/images/work/spencer-lynch.webp", site: "/images/work/sites/spencer-lynch.webp", alt: "Spencer Lynch site: How did he do that?", url: "https://howdidhedothat.co.uk/" },

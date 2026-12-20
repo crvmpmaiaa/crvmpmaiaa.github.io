@@ -87,7 +87,7 @@ export default async function ProjectPage({ params }: Props) {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Visit live site <Arrow />
+                    {slug === "offbeat" ? "Play Offbeat" : "Visit live site"} <Arrow />
                   </a>
                 ) : (
                   <small>Private system · Sample data shown</small>
@@ -111,6 +111,16 @@ export default async function ProjectPage({ params }: Props) {
                   {section.ps.map((t) => (
                     <p key={t}>{t}</p>
                   ))}
+                  {slug === "offbeat" && idx === 2 && (
+                    <figure className="beatPreview">
+                      <figcaption>Acid test · 124 BPM</figcaption>
+                      <audio controls preload="none" src="/offbeat/acid-test.mp3"
+                        aria-label="Four Offbeat bass sounds over the same drum pattern" />
+                      <Link className="visit" href="/blog/offbeat/" prefetch={false}>
+                        On the blog · How we made Offbeat squelch <Arrow />
+                      </Link>
+                    </figure>
+                  )}
                 </section>
               ))}
               {p.url && (
@@ -120,7 +130,7 @@ export default async function ProjectPage({ params }: Props) {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Visit {p.name} <Arrow />
+                  {slug === "offbeat" ? "Play" : "Visit"} {p.name} <Arrow />
                 </a>
               )}
             </div>

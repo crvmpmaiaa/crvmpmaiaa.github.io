@@ -498,7 +498,7 @@ export function makeHall(
     const glide = Math.sin(t * pi) ** 2;
     const lift = T.MathUtils.smoothstep(u, images.length - 1, images.length);
     const firstLook = screen ? 1 - screen.progress : 0;
-    // Keep the full frame in view in the smaller, five-sided gallery.
+    // Keep the full frame in view as the number of exhibits changes.
     const radius = (wall - 4.75 - glide * 0.74) * (1 - lift) * (1 - firstLook);
     // Pull back to include the ring of coffers, even on tall screens.
     const tangent = Math.max(

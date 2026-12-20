@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { PORTFOLIO } from "@/portal/work";
 
 export const works = [
+  "offbeat",
   "cm-taylor",
   "ucl",
   "spencer-lynch",
