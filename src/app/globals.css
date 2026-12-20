@@ -1363,4 +1363,8 @@ html.is-locked { touch-action: none; overscroll-behavior: none; }
 .notice button { flex: 0 0 auto; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.12); color: inherit; font-size: 1.1rem; line-height: 1; }
 @keyframes notice-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes notice-out { to { opacity: 0; transform: translateY(12px); } }
+/* 3D Experiences is the only page with the notice, and it has a fixed "Back to the studio" link in the bottom left.
+   The notice sits above that link, and the footer's last row clears it at every width. */
+.notice { bottom: 4.25rem; }
+.has-back .footer__base { padding-bottom: 4.5rem; }
 

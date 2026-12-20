@@ -43,7 +43,7 @@ export default function Page() {
       >
         ← Back to the studio
       </Link>
-      <main id="main">
+      <main id="main" className="has-back">
         <Footer />
       </main>
     </>

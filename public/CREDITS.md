@@ -19,7 +19,7 @@ Every third party asset used on this site, with its licence. Kept current by the
 ## Purchased
 
 - **Atlas** (Sketchfab, purchased 3 Sep 2026 under the Sketchfab Standard licence, receipt held by Build Different). Turning in the footer, carrying the world.
-- **Ancient Temple Stylized** (Sketchfab, purchased 3 Sep 2026 under the Sketchfab Standard licence, receipt held by Build Different). Held in the marble hand on the front page.
+- **Ancient Temple Stylized** (Sketchfab, purchased 3 Sep 2026 under the Sketchfab Standard licence, receipt held by Build Different). Held in the marble hand on the 3D Experiences page.
 
 ## Textures
 
