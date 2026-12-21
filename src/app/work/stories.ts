@@ -6,6 +6,41 @@ export type Story = {
 };
 
 export const STORIES: Record<string, Story> = {
+  momos: {
+    intro:
+      "A website concept for a family-run Nepalese kitchen above Lime Street. It starts with a single dumpling.",
+    colour: "#a62b19",
+    sections: [
+      {
+        h: "The way upstairs",
+        ps: [
+          "Stand outside 72 Lime Street and the first thing you see is a brewery. Look up one floor and you’ll spot Momo’s in red across the windows.",
+          "That little detail shaped the page. The address sits right under the dumpling. Tap it and you’ll see the doorway, the room upstairs and a map. Walk through the bar to find the stairs.",
+        ],
+      },
+      {
+        h: "Folding a momo",
+        ps: [
+          "We built the wrapper in 3D, giving each fold a slightly different depth. Drag a finger across it and you can follow a pleat all the way up to the pinch at the top.",
+          "Scroll and the pinch comes undone. Chilli, garlic and coriander tumble into the centre before the dough closes again. The bowl of jhol rises to meet it.",
+        ],
+      },
+      {
+        h: "What arrives at the table",
+        ps: [
+          "The opening dishes are illustrations. For the menu we wanted people to see what the kitchen actually serves. The restaurant’s own photographs show the shape of the plates, the dipping sauces and the glass of chiya.",
+          "Tap the camera beside a dish to see a larger photo with the price. Open the ordering panel and the pictures change to takeaway bowls.",
+        ],
+      },
+      {
+        h: "Straight to lunch",
+        ps: [
+          "Someone on their way to the station may already know exactly what they want. The menu and ordering links stay within reach from the first screen.",
+          "With reduced motion turned on, the page skips the folding sequence. On a phone without 3D support, a plate of momos takes its place.",
+        ],
+      },
+    ],
+  },
   offbeat: {
     intro:
       "A drum machine built for the browser. Take it apart with a scroll, put it back together and play it.",

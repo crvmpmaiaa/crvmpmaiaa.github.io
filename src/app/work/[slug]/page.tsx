@@ -87,7 +87,7 @@ export default async function ProjectPage({ params }: Props) {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    {slug === "offbeat" ? "Play Offbeat" : "Visit live site"} <Arrow />
+                    {p.previewLabel ?? (slug === "offbeat" ? "Play Offbeat" : "Visit live site")} <Arrow />
                   </a>
                 ) : (
                   <small>Private system · Sample data shown</small>
@@ -130,7 +130,7 @@ export default async function ProjectPage({ params }: Props) {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {slug === "offbeat" ? "Play" : "Visit"} {p.name} <Arrow />
+                  {p.previewLabel ?? (slug === "offbeat" ? "Play " : "Visit ") + p.name} <Arrow />
                 </a>
               )}
             </div>

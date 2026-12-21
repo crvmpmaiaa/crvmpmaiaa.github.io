@@ -10,11 +10,25 @@ export type Project = {
   site: string;          // desktop capture, work page
   alt: string;
   url: string;
+  previewLabel?: string;
   /** a shorter label for the front page index, where a long name would be cut off */
   short?: string;
 };
 
 export const ALL_PROJECTS: Project[] = [
+  {
+    slug: "momos",
+    name: "Momo’s Liverpool",
+    short: "Momo’s",
+    kind: "Restaurant concept",
+    tags: ["restaurant", "3D", "concept"],
+    line: "A Nepalese kitchen above a Liverpool bar. Turn a dumpling in your hand, see what comes in each bowl and find the stairs on Lime Street.",
+    image: "/images/work/momos.webp",
+    site: "/images/work/sites/momos.webp",
+    alt: "A pleated dumpling floating between fresh chillies and coriander above a red illustration of the Himalayas",
+    url: "/momos/",
+    previewLabel: "Explore the concept",
+  },
   {
     slug: "offbeat",
     name: "Offbeat",
