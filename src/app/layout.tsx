@@ -1,30 +1,34 @@
 import type { Metadata } from "next";
-import { Anton, Cormorant_Garamond, Oswald, Geist } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SHARE_IMAGE, shareCard, SITE_DESCRIPTION, SITE_EMAIL, SITE_NAME, SITE_PHONE, SITE_TITLE, SITE_URL } from "./site";
 
-const display = Cormorant_Garamond({
+// Keep the production export independent of Google Fonts at build time.
+const display = localFont({
   variable: "--font-display-src",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "./fonts/cormorant-garamond-latin.woff2", weight: "400 600", style: "normal" },
+    { path: "./fonts/cormorant-garamond-italic-latin.woff2", weight: "400 600", style: "italic" },
+  ],
+  adjustFontFallback: "Times New Roman",
 });
 
-const copyFace = Oswald({
+const copyFace = localFont({
   variable: "--font-copy-src",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  src: "./fonts/oswald-latin.woff2",
+  weight: "400 600",
 });
 
-const wordmark = Anton({
+const wordmark = localFont({
   variable: "--font-wordmark-src",
-  subsets: ["latin"],
+  src: "./fonts/anton-latin.woff2",
   weight: "400",
 });
 
-const body = Geist({
+const body = localFont({
   variable: "--font-body-src",
-  subsets: ["latin"],
+  src: "./fonts/geist-latin.woff2",
+  weight: "100 900",
 });
 
 export const metadata: Metadata = {
